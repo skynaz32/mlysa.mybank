@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10264B">
+<title>MyBank | MLYSA</title>
+
+<style>
+:root {
+  --navy: #10264B;
+  --yellow: #F5C400;
+  --white: #FFFFFF;
+  --bg: #F3F5F8;
+  --text: #17243A;
+  --muted: #778397;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* HEADER */
+
+.header {
+  background: var(--navy);
+  border-bottom: 3px solid var(--yellow);
+  padding: 19px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 10;
+}
+
+.brand {
+  color: white;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.brand span {
+  color: var(--yellow);
+}
+
+.brand-subtitle {
+  color: #C8D3E3;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-top: 5px;
+}
+
+/* MENU */
+
+.menu-wrapper {
+  position: relative;
+}
+
+.menu-button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 9px;
+  background: var(--yellow);
+  color: var(--navy);
+  font-size: 29px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.menu-panel {
+  display: none;
+  position: absolute;
+  top: 54px;
+  right: 0;
+  width: 225px;
+  background: var(--navy);
+  border: 1px solid #31496B;
+  border-top: 3px solid var(--yellow);
+  border-radius: 9px;
+  padding: 10px;
+  box-shadow: 0 10px 25px #0003;
+}
+
+.menu-panel.show {
+  display: block;
+}
+
+.menu-heading {
+  color: var(--yellow);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 12px;
+}
+
+.menu-panel a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 13px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.menu-panel a:hover {
+  background: #203B63;
+  color: var(--yellow);
+}
+
+.menu-divider {
+  height: 1px;
+  background: #354A68;
+  margin: 5px 0;
+}
+
+/* MAIN */
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 35px 22px;
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading small {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.page-heading h1 {
+  color: var(--navy);
+  font-size: 27px;
+  margin-top: 9px;
+}
+
+.page-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* DEMO CARD */
+
+.account-card {
+  background: var(--yellow);
+  color: var(--navy);
+  border-radius: 14px;
+  padding: 27px;
+  max-width: 620px;
+  min-height: 255px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 7px 22px #10264B18;
+}
+
+.account-card::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 25px solid #10264B12;
+  border-radius: 50%;
+  right: -65px;
+  bottom: -100px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-top strong {
+  font-size: 22px;
+}
+
+.card-top span {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.account-label {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-top: 27px;
+}
+
+.username {
+  font-size: 21px;
+  font-weight: bold;
+  margin-top: 7px;
+}
+
+.balance-label {
+  font-size: 10px;
+  font-weight: bold;
+  margin-top: 23px;
+}
+
+.balance {
+  font-size: clamp(27px, 5vw, 36px);
+  font-weight: 800;
+  margin-top: 7px;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+  font-size: 10px;
+  font-weight: bold;
+  position: relative;
+  z-index: 1;
+}
+
+/* SECTIONS */
+
+.section {
+  margin-top: 32px;
+}
+
+.section-title {
+  color: var(--navy);
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.info-card {
+  background: white;
+  border: 1px solid #E3E8EF;
+  border-left: 4px solid var(--yellow);
+  border-radius: 9px;
+  padding: 21px;
+}
+
+.info-card h3 {
+  color: var(--navy);
+  font-size: 14px;
+}
+
+.info-card p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 9px;
+  line-height: 1.6;
+}
+
+.info-status {
+  color: #927400;
+  font-size: 10px;
+  font-weight: bold;
+  margin-top: 13px;
+}
+
+/* TRANSACTIONS */
+
+.transaction-box {
+  background: white;
+  border: 1px solid #E3E8EF;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.transaction-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px;
+  border-bottom: 1px solid #E8ECF1;
+}
+
+.transaction-row:last-child {
+  border-bottom: none;
+}
+
+.transaction-name {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.transaction-date {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.transaction-amount {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--navy);
+  color: #D5DEEC;
+  text-align: center;
+  padding: 25px 15px;
+  font-size: 11px;
+  line-height: 1.9;
+  margin-top: 45px;
+}
+
+footer strong {
+  color: white;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 550px) {
+  .header {
+    padding: 16px 19px;
+  }
+
+  main {
+    padding: 27px 17px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-heading h1 {
+    font-size: 23px;
+  }
+
+  .account-card {
+    padding: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+  <div>
+    <div class="brand">My<span>Bank</span></div>
+    <div class="brand-subtitle">
+      MLYSA FINANCIAL PLATFORM
+    </div>
+  </div>
+
+  <div class="menu-wrapper">
+
+    <button
+      class="menu-button"
+      id="menuButton"
+      onclick="toggleMenu()"
+      aria-label="Open menu"
+      aria-expanded="false">
+      ⋮
+    </button>
+
+    <div class="menu-panel" id="menuPanel">
+
+      <div class="menu-heading">MYBANK MENU</div>
+
+      <a href="#main" onclick="closeMenu()">Main</a>
+      <a href="#company" onclick="closeMenu()">Company</a>
+
+      <div class="menu-divider"></div>
+
+      <a href="#support" onclick="closeMenu()">Support</a>
+      <a href="#report" onclick="closeMenu()">Report</a>
+
+      <div class="menu-divider"></div>
+
+      <a href="#staff" onclick="closeMenu()">Staff Panel</a>
+      <a href="#admin" onclick="closeMenu()">Admin Panel</a>
+
+    </div>
+
+  </div>
+
+</header>
+
+<main id="main">
+
+  <section class="page-heading">
+    <small>MLYSA / MYBANK / MAIN</small>
+    <h1>Financial Overview</h1>
+    <p>Account overview and financial information.</p>
+  </section>
+
+  <section class="account-card">
+
+    <div class="card-top">
+      <strong>MyBank</strong>
+      <span>MLYSA</span>
+    </div>
+
+    <div class="account-label">ACCOUNT HOLDER</div>
+    <div class="username">nazmi00742</div>
+
+    <div class="balance-label">AVAILABLE BALANCE</div>
+    <div class="balance">RM 8,000,000.00</div>
+
+    <div class="card-bottom">
+      <span>RINGGIT MLYSA</span>
+      <span>DEMO ACCOUNT</span>
+    </div>
+
+  </section>
+
+  <!-- ACCOUNT STATUS -->
+
+  <section class="section">
+    <h2 class="section-title">Account Status</h2>
+
+    <div class="grid">
+
+      <div class="info-card">
+        <h3>Current Status</h3>
+        <p>Demonstration account</p>
+        <div class="info-status">PREVIEW</div>
+      </div>
+
+      <div class="info-card">
+        <h3>Account Standing</h3>
+        <p>Demo profile status</p>
+        <div class="info-status">DEMO ONLY</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ACCOUNT INFORMATION -->
+
+  <section class="section">
+    <h2 class="section-title">Account Information</h2>
+
+    <div class="grid">
+
+      <div class="info-card">
+        <h3>Username</h3>
+        <p>nazmi00742</p>
+      </div>
+
+      <div class="info-card">
+        <h3>Currency</h3>
+        <p>Ringgit MLYSA (RM)</p>
+      </div>
+
+      <div class="info-card">
+        <h3>Platform</h3>
+        <p>MLYSA MyBank</p>
+      </div>
+
+      <div class="info-card">
+        <h3>Account Type</h3>
+        <p>Virtual Demo Account</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TRANSACTION HISTORY -->
+
+  <section class="section">
+    <h2 class="section-title">Transaction History</h2>
+
+    <div class="transaction-box">
+
+      <div class="transaction-row">
+        <div>
+          <div class="transaction-name">Account Created</div>
+          <div class="transaction-date">Demo record</div>
+        </div>
+        <div class="transaction-amount">RM 0.00</div>
+      </div>
+
+      <div class="transaction-row">
+        <div>
+          <div class="transaction-name">Opening Balance</div>
+          <div class="transaction-date">Demo record</div>
+        </div>
+        <div class="transaction-amount">RM 8,000,000.00</div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>MyBank | MLYSA</strong>
+  <br>
+  MLYSA Virtual Finance Platform
+  <br>
+  Demonstration preview. Not a real-world banking service.
+  <br>
+  © 2026 MyBank. All rights reserved.
+</footer>
+
+<script>
+
+function toggleMenu() {
+  const panel = document.getElementById("menuPanel");
+  const button = document.getElementById("menuButton");
+
+  panel.classList.toggle("show");
+
+  button.setAttribute(
+    "aria-expanded",
+    panel.classList.contains("show")
+  );
+}
+
+function closeMenu() {
+  document.getElementById("menuPanel").classList.remove("show");
+
+  document.getElementById("menuButton").setAttribute(
+    "aria-expanded",
+    "false"
+  );
+}
+
+document.addEventListener("click", function(event) {
+  const wrapper = document.querySelector(".menu-wrapper");
+
+  if (!wrapper.contains(event.target)) {
+    closeMenu();
+  }
+});
+
+</script>
+
+</body>
+</html>
