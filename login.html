@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10264B">
+<title>Login | MyBank</title>
+
+<style>
+:root {
+  --navy:#10264B;
+  --yellow:#F5C400;
+  --bg:#F3F5F8;
+  --muted:#778397;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body {
+  background:var(--bg);
+  color:#17243A;
+}
+
+header {
+  background:var(--navy);
+  border-bottom:3px solid var(--yellow);
+  padding:19px 5%;
+}
+
+.brand {
+  color:white;
+  font-size:27px;
+  font-weight:800;
+}
+
+.brand span {
+  color:var(--yellow);
+}
+
+.subtitle {
+  color:#C8D3E3;
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin-top:5px;
+}
+
+.container {
+  width:100%;
+  max-width:490px;
+  margin:35px auto;
+  padding:0 18px;
+}
+
+.login-box {
+  background:white;
+  border:1px solid #E3E8EF;
+  border-radius:13px;
+  padding:27px;
+  box-shadow:0 5px 20px #10264B0D;
+}
+
+.welcome {
+  color:var(--navy);
+  font-size:25px;
+  margin-bottom:9px;
+}
+
+.description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:25px;
+}
+
+.section-label {
+  color:var(--navy);
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+.method {
+  border:1px solid #E0E6EF;
+  border-radius:9px;
+  padding:17px;
+  margin-bottom:13px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.method.selected {
+  border:2px solid var(--yellow);
+  background:#FFFBEB;
+}
+
+.method:focus-visible {
+  outline:3px solid #2878D0;
+  outline-offset:3px;
+}
+
+.method-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.method-name {
+  color:var(--navy);
+  font-size:16px;
+  font-weight:bold;
+}
+
+.method-description {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:8px;
+}
+
+.method-badge {
+  color:#8B7000;
+  background:#FFF4BE;
+  padding:5px 8px;
+  border-radius:5px;
+  font-size:9px;
+  font-weight:bold;
+}
+
+.continue {
+  width:100%;
+  background:var(--yellow);
+  color:var(--navy);
+  border:none;
+  border-radius:7px;
+  padding:15px;
+  font-size:14px;
+  font-weight:bold;
+  margin-top:9px;
+  cursor:pointer;
+}
+
+.continue:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.info-panel {
+  background:#F3F6FA;
+  border-radius:9px;
+  padding:17px;
+  margin-top:18px;
+}
+
+.info-panel h3 {
+  color:var(--navy);
+  font-size:14px;
+  margin-bottom:9px;
+}
+
+.info-panel p {
+  color:#66758A;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.tutorial {
+  background:#F3F6FA;
+  border-radius:9px;
+  padding:17px;
+  margin-top:18px;
+}
+
+.tutorial h3 {
+  color:var(--navy);
+  font-size:14px;
+  margin-bottom:12px;
+}
+
+.step {
+  color:#66758A;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:8px;
+}
+
+.warning {
+  background:#FFF6D6;
+  border-left:4px solid var(--yellow);
+  padding:15px;
+  border-radius:7px;
+  margin-top:15px;
+}
+
+.warning h3 {
+  color:#806300;
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.warning p {
+  color:#806300;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.support {
+  background:white;
+  border:1px solid #E0E6EF;
+  border-radius:9px;
+  padding:16px;
+  margin-top:15px;
+}
+
+.support h3 {
+  color:var(--navy);
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.support p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+}
+
+.support-label {
+  display:inline-block;
+  margin-top:10px;
+  color:var(--navy);
+  font-size:11px;
+  font-weight:bold;
+}
+
+.notice {
+  display:none;
+  background:#FFF6D6;
+  color:#806300;
+  padding:12px;
+  margin-top:12px;
+  border-radius:7px;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.notice.show {
+  display:block;
+}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  padding:10px 20px 30px;
+}
+
+@media(max-width:450px) {
+  .container {
+    margin:25px auto;
+  }
+
+  .login-box {
+    padding:21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">My<span>Bank</span></div>
+  <div class="subtitle">
+    MLYSA FINANCIAL PLATFORM
+  </div>
+</header>
+
+<main class="container">
+
+<section class="login-box">
+
+<h1 class="welcome">Welcome to MyBank</h1>
+
+<p class="description">
+Access your MyBank account through your preferred
+authentication platform.
+</p>
+
+<div class="section-label">
+SELECT LOGIN METHOD
+</div>
+
+<div class="method" id="roblox"
+role="button" tabindex="0"
+aria-pressed="false"
+onclick="selectMethod('roblox')"
+onkeydown="handleMethodKey(event,'roblox')">
+
+<div class="method-top">
+<div class="method-name">Roblox</div>
+<div class="method-badge">OPTION 01</div>
+</div>
+
+<p class="method-description">
+Continue using your Roblox account.
+</p>
+</div>
+
+<div class="method" id="discord"
+role="button" tabindex="0"
+aria-pressed="false"
+onclick="selectMethod('discord')"
+onkeydown="handleMethodKey(event,'discord')">
+
+<div class="method-top">
+<div class="method-name">Discord</div>
+<div class="method-badge">OPTION 02</div>
+</div>
+
+<p class="method-description">
+Continue using your Discord account.
+</p>
+</div>
+
+<button class="continue"
+id="continueButton"
+onclick="continueLogin()"
+disabled>
+SELECT A LOGIN METHOD
+</button>
+
+<div class="notice" id="notice" role="status">
+Authentication is not connected yet.
+This page is currently a design preview.
+Your account will not be registered through this button.
+</div>
+
+<div class="info-panel">
+
+<h3>MyBank Account Number</h3>
+
+<p>
+Your Account Number will be based on your verified
+platform User ID.
+<br><br>
+<strong>Discord Login:</strong> Discord User ID.
+<br>
+<strong>Roblox Login:</strong> Roblox User ID.
+<br><br>
+Your registered platform identity will be permanently
+associated with your MyBank account.
+</p>
+
+</div>
+
+<div class="warning">
+
+<h3>Permanent Account Binding</h3>
+
+<p>
+Once your platform account has been successfully
+registered, its identity will be permanently linked
+to your MyBank account.
+<br><br>
+Logging out will not allow you to register or access
+another MyBank account using a different platform
+identity.
+<br><br>
+Account changes or unlinking requests must be
+submitted through the official MyBank Support Ticket
+system and are subject to verification and approval.
+</p>
+
+</div>
+
+<div class="tutorial">
+
+<h3>Login Tutorial</h3>
+
+<p class="step">
+<strong>01.</strong>
+Select Roblox or Discord as your login method.
+</p>
+
+<p class="step">
+<strong>02.</strong>
+Continue to the official platform authorization
+page and verify your account.
+</p>
+
+<p class="step">
+<strong>03.</strong>
+After successful verification, your platform
+User ID will be associated with your MyBank account.
+</p>
+
+<p class="step">
+<strong>04.</strong>
+Return to MyBank to access your account.
+</p>
+
+</div>
+
+<div class="warning">
+
+<h3>Security Warning</h3>
+
+<p>
+Never share your password, verification codes,
+access tokens or account credentials with anyone.
+<br><br>
+MyBank will never ask you to provide your Roblox
+or Discord password directly.
+Only authorize access through official platform pages.
+</p>
+
+</div>
+
+<div class="support">
+
+<h3>Account Assistance</h3>
+
+<p>
+Need to change your registered platform account
+or request account unlinking?
+<br><br>
+Submit an official Support Ticket to MyBank.
+All requests are subject to identity verification
+and staff review.
+</p>
+
+<span class="support-label">
+MYBANK SUPPORT SERVICES
+</span>
+
+</div>
+
+</section>
+</main>
+
+<footer>
+<strong>MyBank | MLYSA</strong>
+<br>
+MLYSA Virtual Finance Platform
+<br>
+Demonstration preview. Not a real-world banking service.
+<br>
+© 2026 MyBank. All rights reserved.
+</footer>
+
+<script>
+let selectedMethod = "";
+
+function selectMethod(method) {
+
+  selectedMethod = method;
+
+  document.getElementById("roblox")
+    .classList.toggle("selected", method === "roblox");
+
+  document.getElementById("discord")
+    .classList.toggle("selected", method === "discord");
+
+  document.getElementById("roblox")
+    .setAttribute("aria-pressed", method === "roblox");
+
+  document.getElementById("discord")
+    .setAttribute("aria-pressed", method === "discord");
+
+  const button = document.getElementById("continueButton");
+
+  button.disabled = false;
+
+  button.textContent =
+    method === "roblox"
+    ? "CONTINUE WITH ROBLOX"
+    : "CONTINUE WITH DISCORD";
+
+  document.getElementById("notice")
+    .classList.remove("show");
+}
+
+function handleMethodKey(event, method) {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    selectMethod(method);
+  }
+}
+
+function continueLogin() {
+
+  if (!selectedMethod) return;
+
+  const notice = document.getElementById("notice");
+
+  notice.textContent =
+    "You selected " + 
+    (selectedMethod === "roblox" ? "Roblox" : "Discord") +
+    ". Authentication has not been connected yet. " +
+    "This is only a design preview. No account has been registered.";
+
+  notice.classList.add("show");
+}
+</script>
+
+</body>
+</html>
