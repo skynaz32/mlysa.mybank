@@ -400,9 +400,7 @@ function continueLogin() {
     return;
   }
 
-  showNotice(
-    "Roblox authentication is not connected yet. Please use Discord login for now."
-  );
+  window.location.href = API + "/auth/roblox";
 }
 
 async function exchangeLoginCode() {
