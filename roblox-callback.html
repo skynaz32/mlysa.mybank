@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10264B">
+  <title>Connecting Roblox | MyBank</title>
+</head>
+<body style="background:#10264B;color:white;font-family:Arial;text-align:center;padding:50px 20px">
+  <h2>MyBank</h2>
+  <p id="message">Connecting your Roblox account...</p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const state = params.get("state");
+    const error = params.get("error");
+
+    const message = document.getElementById("message");
+
+    if (error) {
+      message.textContent = "Roblox authorization was cancelled or failed.";
+    } else if (!code || !state) {
+      message.textContent = "Missing Roblox login information.";
+    } else {
+      const callback = new URL(
+        "https://mybank-backend.nazmi00742.workers.dev/auth/roblox/callback"
+      );
+
+      callback.searchParams.set("code", code);
+      callback.searchParams.set("state", state);
+
+      window.location.replace(callback.toString());
+    }
+  </script>
+</body>
+</html>
+
