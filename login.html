@@ -450,6 +450,7 @@ async function exchangeLoginCode() {
     }
 
     sessionStorage.setItem("mybank_session", result.token);
+    sessionStorage.setItem("mybank_token", result.token);
     sessionStorage.setItem(
       "mybank_account",
       JSON.stringify(result.account)
