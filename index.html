@@ -9,548 +9,396 @@
 
 <style>
 :root {
-  --navy: #10264B;
-  --yellow: #F5C400;
-  --white: #FFFFFF;
-  --bg: #F3F5F8;
-  --text: #17243A;
-  --muted: #778397;
+  --navy:#10264B;
+  --yellow:#F5C400;
+  --bg:#F3F5F8;
+  --text:#17243A;
+  --muted:#778397;
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-}
-
-/* HEADER */
-
+* {margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body {background:var(--bg);color:var(--text)}
 .header {
-  background: var(--navy);
-  border-bottom: 3px solid var(--yellow);
-  padding: 19px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  z-index: 10;
+  background:var(--navy);border-bottom:3px solid var(--yellow);
+  padding:19px 5%;display:flex;align-items:center;
+  justify-content:space-between;position:relative;z-index:10
 }
-
-.brand {
-  color: white;
-  font-size: 27px;
-  font-weight: 800;
-}
-
-.brand span {
-  color: var(--yellow);
-}
-
-.brand-subtitle {
-  color: #C8D3E3;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  margin-top: 5px;
-}
-
-/* MENU */
-
-.menu-wrapper {
-  position: relative;
-}
-
+.brand {color:white;font-size:27px;font-weight:800}
+.brand span {color:var(--yellow)}
+.brand-subtitle {color:#C8D3E3;font-size:10px;letter-spacing:1.5px;margin-top:5px}
+.menu-wrapper {position:relative}
 .menu-button {
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 9px;
-  background: var(--yellow);
-  color: var(--navy);
-  font-size: 29px;
-  font-weight: bold;
-  cursor: pointer;
+  width:44px;height:44px;border:0;border-radius:9px;
+  background:var(--yellow);color:var(--navy);
+  font-size:29px;font-weight:bold;cursor:pointer
 }
-
 .menu-panel {
-  display: none;
-  position: absolute;
-  top: 54px;
-  right: 0;
-  width: 225px;
-  background: var(--navy);
-  border: 1px solid #31496B;
-  border-top: 3px solid var(--yellow);
-  border-radius: 9px;
-  padding: 10px;
-  box-shadow: 0 10px 25px #0003;
+  display:none;position:absolute;top:54px;right:0;width:225px;
+  background:var(--navy);border:1px solid #31496B;
+  border-top:3px solid var(--yellow);border-radius:9px;
+  padding:10px;box-shadow:0 10px 25px #0003
 }
-
-.menu-panel.show {
-  display: block;
-}
-
-.menu-heading {
-  color: var(--yellow);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  padding: 12px;
-}
-
-.menu-panel a {
-  display: block;
-  color: white;
-  text-decoration: none;
-  padding: 13px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  border-radius: 6px;
-}
-
-.menu-panel a:hover {
-  background: #203B63;
-  color: var(--yellow);
-}
-
-.menu-divider {
-  height: 1px;
-  background: #354A68;
-  margin: 5px 0;
-}
-
-/* MAIN */
-
-main {
-  max-width: 1150px;
-  margin: auto;
-  padding: 35px 22px;
-}
-
-.page-heading {
-  margin-bottom: 25px;
-}
-
-.page-heading small {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.page-heading h1 {
-  color: var(--navy);
-  font-size: 27px;
-  margin-top: 9px;
-}
-
-.page-heading p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 8px;
-}
-
-/* DEMO CARD */
-
+.menu-panel.show {display:block}
+.menu-heading {color:var(--yellow);font-size:10px;font-weight:bold;letter-spacing:1px;padding:12px}
+.menu-panel a {display:block;color:white;text-decoration:none;padding:13px 12px;font-size:13px;font-weight:600;border-radius:6px}
+.menu-panel a:hover {background:#203B63;color:var(--yellow)}
+.menu-divider {height:1px;background:#354A68;margin:5px 0}
+main {max-width:1150px;margin:auto;padding:35px 22px}
+.page-heading {margin-bottom:25px}
+.page-heading small {color:var(--muted);font-size:11px;letter-spacing:1px}
+.page-heading h1 {color:var(--navy);font-size:27px;margin-top:9px}
+.page-heading p {color:var(--muted);font-size:13px;margin-top:8px}
 .account-card {
-  background: var(--yellow);
-  color: var(--navy);
-  border-radius: 14px;
-  padding: 27px;
-  max-width: 620px;
-  min-height: 255px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 7px 22px #10264B18;
+  background:var(--yellow);color:var(--navy);border-radius:14px;
+  padding:27px;max-width:620px;min-height:255px;
+  position:relative;overflow:hidden;box-shadow:0 7px 22px #10264B18
 }
-
 .account-card::after {
-  content: "";
-  position: absolute;
-  width: 190px;
-  height: 190px;
-  border: 25px solid #10264B12;
-  border-radius: 50%;
-  right: -65px;
-  bottom: -100px;
+  content:"";position:absolute;width:190px;height:190px;
+  border:25px solid #10264B12;border-radius:50%;
+  right:-65px;bottom:-100px
 }
-
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.card-top strong {
-  font-size: 22px;
-}
-
-.card-top span {
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.account-label {
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  margin-top: 27px;
-}
-
-.username {
-  font-size: 21px;
-  font-weight: bold;
-  margin-top: 7px;
-}
-
-.balance-label {
-  font-size: 10px;
-  font-weight: bold;
-  margin-top: 23px;
-}
-
-.balance {
-  font-size: clamp(27px, 5vw, 36px);
-  font-weight: 800;
-  margin-top: 7px;
-}
-
+.card-top {display:flex;justify-content:space-between;align-items:center}
+.card-top strong {font-size:22px}
+.card-top span {font-size:10px;font-weight:bold;letter-spacing:1px}
+.account-label {font-size:10px;font-weight:bold;letter-spacing:1px;margin-top:27px}
+.username {font-size:21px;font-weight:bold;margin-top:7px;overflow-wrap:anywhere}
+.balance-label {font-size:10px;font-weight:bold;margin-top:23px}
+.balance {font-size:clamp(27px,5vw,36px);font-weight:800;margin-top:7px}
 .card-bottom {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 24px;
-  font-size: 10px;
-  font-weight: bold;
-  position: relative;
-  z-index: 1;
+  display:flex;justify-content:space-between;gap:10px;
+  margin-top:24px;font-size:10px;font-weight:bold;
+  position:relative;z-index:1
 }
-
-/* SECTIONS */
-
-.section {
-  margin-top: 32px;
-}
-
-.section-title {
-  color: var(--navy);
-  font-size: 18px;
-  margin-bottom: 14px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-}
-
+.section {margin-top:32px}
+.section-title {color:var(--navy);font-size:18px;margin-bottom:14px}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .info-card {
-  background: white;
-  border: 1px solid #E3E8EF;
-  border-left: 4px solid var(--yellow);
-  border-radius: 9px;
-  padding: 21px;
+  background:white;border:1px solid #E3E8EF;border-left:4px solid var(--yellow);
+  border-radius:9px;padding:21px;min-width:0
 }
-
-.info-card h3 {
-  color: var(--navy);
-  font-size: 14px;
-}
-
-.info-card p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 9px;
-  line-height: 1.6;
-}
-
-.info-status {
-  color: #927400;
-  font-size: 10px;
-  font-weight: bold;
-  margin-top: 13px;
-}
-
-/* TRANSACTIONS */
-
-.transaction-box {
-  background: white;
-  border: 1px solid #E3E8EF;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
+.info-card h3 {color:var(--navy);font-size:14px}
+.info-card p {color:var(--muted);font-size:12px;margin-top:9px;line-height:1.6;overflow-wrap:anywhere}
+.info-status {color:#927400;font-size:10px;font-weight:bold;margin-top:13px}
+.transaction-box {background:white;border:1px solid #E3E8EF;border-radius:10px;overflow:hidden}
 .transaction-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 17px;
-  border-bottom: 1px solid #E8ECF1;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:17px;border-bottom:1px solid #E8ECF1
 }
-
-.transaction-row:last-child {
-  border-bottom: none;
+.transaction-row:last-child {border-bottom:none}
+.transaction-name {color:var(--navy);font-size:13px;font-weight:bold}
+.transaction-date {color:var(--muted);font-size:11px;margin-top:5px}
+.transaction-amount {color:var(--navy);font-size:13px;font-weight:bold;text-align:right}
+.notice {
+  background:white;border:1px solid #E3E8EF;border-left:4px solid var(--yellow);
+  padding:18px;border-radius:9px;color:var(--muted);font-size:13px;line-height:1.6
 }
-
-.transaction-name {
-  color: var(--navy);
-  font-size: 13px;
-  font-weight: bold;
+.login-link {
+  display:inline-block;margin-top:14px;background:var(--navy);
+  color:white;text-decoration:none;padding:12px 18px;
+  border-radius:7px;font-size:13px;font-weight:bold
 }
-
-.transaction-date {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 5px;
-}
-
-.transaction-amount {
-  color: var(--navy);
-  font-size: 13px;
-  font-weight: bold;
-}
-
-/* FOOTER */
-
 footer {
-  background: var(--navy);
-  color: #D5DEEC;
-  text-align: center;
-  padding: 25px 15px;
-  font-size: 11px;
-  line-height: 1.9;
-  margin-top: 45px;
+  background:var(--navy);color:#D5DEEC;text-align:center;
+  padding:25px 15px;font-size:11px;line-height:1.9;margin-top:45px
 }
-
-footer strong {
-  color: white;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 550px) {
-  .header {
-    padding: 16px 19px;
-  }
-
-  main {
-    padding: 27px 17px;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .page-heading h1 {
-    font-size: 23px;
-  }
-
-  .account-card {
-    padding: 22px;
-  }
+footer strong {color:white}
+.hidden {display:none!important}
+@media(max-width:550px) {
+  .header {padding:16px 19px}
+  main {padding:27px 17px}
+  .grid {grid-template-columns:1fr}
+  .page-heading h1 {font-size:23px}
+  .account-card {padding:22px}
 }
 </style>
 </head>
 
 <body>
-
 <header class="header">
-
   <div>
     <div class="brand">My<span>Bank</span></div>
-    <div class="brand-subtitle">
-      MLYSA FINANCIAL PLATFORM
-    </div>
+    <div class="brand-subtitle">MLYSA FINANCIAL PLATFORM</div>
   </div>
-
   <div class="menu-wrapper">
-
-    <button
-      class="menu-button"
-      id="menuButton"
-      onclick="toggleMenu()"
-      aria-label="Open menu"
-      aria-expanded="false">
-      ⋮
-    </button>
-
+    <button class="menu-button" id="menuButton" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false">⋮</button>
     <div class="menu-panel" id="menuPanel">
-
       <div class="menu-heading">MYBANK MENU</div>
-
       <a href="#main" onclick="closeMenu()">Main</a>
       <a href="#company" onclick="closeMenu()">Company</a>
-
       <div class="menu-divider"></div>
-
       <a href="#support" onclick="closeMenu()">Support</a>
       <a href="#report" onclick="closeMenu()">Report</a>
-
       <div class="menu-divider"></div>
-
       <a href="#staff" onclick="closeMenu()">Staff Panel</a>
       <a href="#admin" onclick="closeMenu()">Admin Panel</a>
-
     </div>
-
   </div>
-
 </header>
 
 <main id="main">
-
   <section class="page-heading">
     <small>MLYSA / MYBANK / MAIN</small>
     <h1>Financial Overview</h1>
-    <p>Account overview and financial information.</p>
+    <p id="pageDescription">Your account overview and financial information.</p>
   </section>
 
-  <section class="account-card">
-
-    <div class="card-top">
-      <strong>MyBank</strong>
-      <span>MLYSA</span>
-    </div>
-
-    <div class="account-label">ACCOUNT HOLDER</div>
-    <div class="username">nazmi00742</div>
-
-    <div class="balance-label">AVAILABLE BALANCE</div>
-    <div class="balance">RM 8,000,000.00</div>
-
-    <div class="card-bottom">
-      <span>RINGGIT MLYSA</span>
-      <span>DEMO ACCOUNT</span>
-    </div>
-
+  <section id="welcomePanel" class="notice">
+    <h3 style="color:#10264B;margin-bottom:7px">Welcome to MyBank</h3>
+    <p id="welcomeMessage">Please log in to view your account information.</p>
+    <a class="login-link" href="login.html">LOGIN TO MYBANK</a>
   </section>
 
-  <!-- ACCOUNT STATUS -->
-
-  <section class="section">
-    <h2 class="section-title">Account Status</h2>
-
-    <div class="grid">
-
-      <div class="info-card">
-        <h3>Current Status</h3>
-        <p>Demonstration account</p>
-        <div class="info-status">PREVIEW</div>
+  <div id="accountDashboard" class="hidden">
+    <section class="account-card">
+      <div class="card-top">
+        <strong>MyBank</strong>
+        <span>MLYSA</span>
       </div>
-
-      <div class="info-card">
-        <h3>Account Standing</h3>
-        <p>Demo profile status</p>
-        <div class="info-status">DEMO ONLY</div>
+      <div class="account-label">ACCOUNT HOLDER</div>
+      <div class="username" id="cardUsername">Loading...</div>
+      <div class="balance-label">AVAILABLE BALANCE</div>
+      <div class="balance" id="cardBalance">RM 0.00</div>
+      <div class="card-bottom">
+        <span>RINGGIT MLYSA</span>
+        <span id="cardAccountNumber">ACCOUNT</span>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- ACCOUNT INFORMATION -->
-
-  <section class="section">
-    <h2 class="section-title">Account Information</h2>
-
-    <div class="grid">
-
-      <div class="info-card">
-        <h3>Username</h3>
-        <p>nazmi00742</p>
-      </div>
-
-      <div class="info-card">
-        <h3>Currency</h3>
-        <p>Ringgit MLYSA (RM)</p>
-      </div>
-
-      <div class="info-card">
-        <h3>Platform</h3>
-        <p>MLYSA MyBank</p>
-      </div>
-
-      <div class="info-card">
-        <h3>Account Type</h3>
-        <p>Virtual Demo Account</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- TRANSACTION HISTORY -->
-
-  <section class="section">
-    <h2 class="section-title">Transaction History</h2>
-
-    <div class="transaction-box">
-
-      <div class="transaction-row">
-        <div>
-          <div class="transaction-name">Account Created</div>
-          <div class="transaction-date">Demo record</div>
+    <section class="section">
+      <h2 class="section-title">Account Status</h2>
+      <div class="grid">
+        <div class="info-card">
+          <h3>Current Status</h3>
+          <p id="accountStatus">Loading...</p>
+          <div class="info-status" id="statusLabel">...</div>
         </div>
-        <div class="transaction-amount">RM 0.00</div>
-      </div>
-
-      <div class="transaction-row">
-        <div>
-          <div class="transaction-name">Opening Balance</div>
-          <div class="transaction-date">Demo record</div>
+        <div class="info-card">
+          <h3>Account Standing</h3>
+          <p id="accountStanding">Verified account information</p>
+          <div class="info-status">MYBANK ACCOUNT</div>
         </div>
-        <div class="transaction-amount">RM 8,000,000.00</div>
       </div>
+    </section>
 
-    </div>
+    <section class="section">
+      <h2 class="section-title">Account Information</h2>
+      <div class="grid">
+        <div class="info-card">
+          <h3>Username</h3>
+          <p id="infoUsername">-</p>
+        </div>
+        <div class="info-card">
+          <h3>Account Number</h3>
+          <p id="infoAccountNumber">-</p>
+        </div>
+        <div class="info-card">
+          <h3>Platform</h3>
+          <p id="infoPlatform">-</p>
+        </div>
+        <div class="info-card">
+          <h3>Currency</h3>
+          <p>Ringgit MLYSA (RM)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Transaction History</h2>
+      <div class="transaction-box" id="transactionList">
+        <div class="transaction-row">
+          <div class="transaction-name">Loading transactions...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <button class="login-link" onclick="logout()">LOG OUT</button>
+    </section>
+  </div>
+
+  <section id="errorPanel" class="notice hidden">
+    <h3 style="color:#10264B;margin-bottom:7px">Unable to load account</h3>
+    <p id="errorMessage">Please log in again.</p>
+    <a class="login-link" href="login.html">RETURN TO LOGIN</a>
   </section>
-
 </main>
 
 <footer>
-  <strong>MyBank | MLYSA</strong>
-  <br>
-  MLYSA Virtual Finance Platform
-  <br>
-  Demonstration preview. Not a real-world banking service.
-  <br>
+  <strong>MyBank | MLYSA</strong><br>
+  MLYSA Virtual Finance Platform<br>
+  Demonstration preview. Not a real-world banking service.<br>
   © 2026 MyBank. All rights reserved.
 </footer>
 
 <script>
+const API = "https://mybank-backend.nazmi00742.workers.dev";
 
 function toggleMenu() {
   const panel = document.getElementById("menuPanel");
   const button = document.getElementById("menuButton");
-
   panel.classList.toggle("show");
-
-  button.setAttribute(
-    "aria-expanded",
-    panel.classList.contains("show")
-  );
+  button.setAttribute("aria-expanded", panel.classList.contains("show"));
 }
 
 function closeMenu() {
   document.getElementById("menuPanel").classList.remove("show");
-
-  document.getElementById("menuButton").setAttribute(
-    "aria-expanded",
-    "false"
-  );
+  document.getElementById("menuButton").setAttribute("aria-expanded", "false");
 }
 
 document.addEventListener("click", function(event) {
   const wrapper = document.querySelector(".menu-wrapper");
-
-  if (!wrapper.contains(event.target)) {
-    closeMenu();
-  }
+  if (!wrapper.contains(event.target)) closeMenu();
 });
 
-</script>
+function findSessionToken() {
+  for (let i = 0; i < sessionStorage.length; i++) {
+    const key = sessionStorage.key(i);
+    const value = sessionStorage.getItem(key);
+    if (!value) continue;
 
+    if (/token/i.test(key) && value.length > 20 && !value.startsWith("{")) {
+      return value;
+    }
+
+    try {
+      const parsed = JSON.parse(value);
+      if (parsed && typeof parsed.token === "string") {
+        return parsed.token;
+      }
+    } catch (_) {}
+  }
+  return null;
+}
+
+function money(value) {
+  const amount = Number(value || 0);
+  return "RM " + amount.toLocaleString("en-MY", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function showError(message) {
+  document.getElementById("welcomePanel").classList.add("hidden");
+  document.getElementById("accountDashboard").classList.add("hidden");
+  document.getElementById("errorPanel").classList.remove("hidden");
+  document.getElementById("errorMessage").textContent = message;
+}
+
+function showTransactions(items) {
+  const list = document.getElementById("transactionList");
+  list.replaceChildren();
+
+  if (!items || items.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "transaction-row";
+    empty.textContent = "No transactions recorded yet.";
+    list.appendChild(empty);
+    return;
+  }
+
+  items.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "transaction-row";
+
+    const left = document.createElement("div");
+    const name = document.createElement("div");
+    name.className = "transaction-name";
+    name.textContent = item.description || item.transaction_type || "Transaction";
+
+    const date = document.createElement("div");
+    date.className = "transaction-date";
+    date.textContent = item.created_at || "";
+
+    left.append(name, date);
+
+    const amount = document.createElement("div");
+    amount.className = "transaction-amount";
+    amount.textContent = money(item.amount);
+
+    row.append(left, amount);
+    list.appendChild(row);
+  });
+}
+
+async function loadDashboard() {
+  const token = findSessionToken();
+
+  if (!token) {
+    document.getElementById("welcomePanel").classList.remove("hidden");
+    return;
+  }
+
+  try {
+    const response = await fetch(API + "/auth/me", {
+      headers: { Authorization: "Bearer " + token }
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success || !result.account) {
+      showError("Your session may have expired. Please log in again.");
+      return;
+    }
+
+    const account = result.account;
+
+    document.getElementById("welcomePanel").classList.add("hidden");
+    document.getElementById("errorPanel").classList.add("hidden");
+    document.getElementById("accountDashboard").classList.remove("hidden");
+
+    document.getElementById("cardUsername").textContent = account.username;
+    document.getElementById("cardBalance").textContent = money(account.balance);
+    document.getElementById("cardAccountNumber").textContent = account.account_number;
+    document.getElementById("accountStatus").textContent = account.status;
+    document.getElementById("statusLabel").textContent = account.status;
+    document.getElementById("accountStanding").textContent =
+      account.status === "ACTIVE" ? "Account is active." : "Please contact MyBank support.";
+    document.getElementById("infoUsername").textContent = account.username;
+    document.getElementById("infoAccountNumber").textContent = account.account_number;
+    document.getElementById("infoPlatform").textContent = account.platform;
+
+    await loadTransactions(token);
+  } catch (error) {
+    showError("Unable to connect to MyBank. Please try again.");
+  }
+}
+
+async function loadTransactions(token) {
+  try {
+    const response = await fetch(API + "/auth/transactions", {
+      headers: { Authorization: "Bearer " + token }
+    });
+
+    if (!response.ok) {
+      showTransactions([]);
+      return;
+    }
+
+    const result = await response.json();
+    showTransactions(result.transactions || []);
+  } catch (_) {
+    showTransactions([]);
+  }
+}
+
+async function logout() {
+  const token = findSessionToken();
+
+  if (token) {
+    try {
+      await fetch(API + "/auth/logout", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token }
+      });
+    } catch (_) {}
+  }
+
+  sessionStorage.clear();
+  window.location.href = "login.html";
+}
+
+loadDashboard();
+</script>
 </body>
 </html>
