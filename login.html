@@ -465,6 +465,7 @@ async function exchangeLoginCode() {
     );
 
     button.textContent = "LOGIN SUCCESSFUL";
+    setTimeout(() => window.location.replace("index.html"), 800);
     button.disabled = true;
 
   } catch (err) {
