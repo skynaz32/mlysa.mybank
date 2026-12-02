@@ -390,8 +390,8 @@ function showNotice(message){
 }
   
 function money(value){
-  
-  return "RM "+Number(value||0).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
+  return "RM "+Number(value||0).toLocaleString("en-MY",
+    {minimumFractionDigits:2,maximumFractionDigits:2});
 }
 function showError(message){
   document.getElementById("welcomePanel").classList.add("hidden");
