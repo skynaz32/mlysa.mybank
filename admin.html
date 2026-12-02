@@ -1,0 +1,1177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080F1D">
+<title>MyBank | Sovereign Command</title>
+
+<style>
+:root {
+  --bg: #080F1D;
+  --panel: #111827;
+  --panel2: #151F30;
+  --navy: #10264B;
+  --gold: #F5C400;
+  --text: #F4F6FA;
+  --muted: #9AA8BC;
+  --line: #29364A;
+  --red: #A92735;
+  --green: #36A36B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.topbar {
+  height: 72px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0C1628;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #B99A00;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.brand-name {
+  font-weight: 900;
+  letter-spacing: 1.1px;
+  font-size: 15px;
+}
+
+.brand-name span {
+  color: var(--gold);
+}
+
+.brand-sub {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1.8px;
+  margin-top: 4px;
+}
+
+.admin-chip {
+  border: 1px solid #6E5B10;
+  background: #28240F;
+  color: var(--gold);
+  padding: 8px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  min-height: calc(100vh - 72px);
+}
+
+.sidebar {
+  background: #0C1525;
+  border-right: 1px solid var(--line);
+  padding: 22px 14px;
+}
+
+.side-label {
+  font-size: 9px;
+  color: #718198;
+  letter-spacing: 1.7px;
+  font-weight: 800;
+  padding: 0 10px;
+  margin: 7px 0 12px;
+}
+
+.nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  background: transparent;
+  color: #B8C3D2;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 11px 10px;
+  margin: 3px 0;
+  font-size: 12px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: #18243A;
+  color: white;
+  border-color: #34445C;
+}
+
+.nav-btn.active {
+  box-shadow: inset 3px 0 var(--gold);
+}
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: #1B293D;
+  color: var(--gold);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.sidebar-note {
+  margin: 25px 5px 0;
+  padding: 13px;
+  background: #111D30;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.main {
+  padding: 28px clamp(16px, 3vw, 38px) 45px;
+  min-width: 0;
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.crumb {
+  color: #7F8EA4;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  font-weight: 700;
+  margin-bottom: 11px;
+}
+
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 27px;
+  margin: 0;
+  color: white;
+}
+
+.lead {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 0 0;
+  line-height: 1.6;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.date-tag {
+  border: 1px solid var(--line);
+  background: #111827;
+  border-radius: 9px;
+  padding: 9px 12px;
+  color: #C5CEDA;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+.stat {
+  background: linear-gradient(145deg, #151F30, #101827);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 17px;
+  min-height: 112px;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.stat-value {
+  font-size: 25px;
+  font-weight: 900;
+  margin-top: 14px;
+}
+
+.stat-foot {
+  font-size: 9px;
+  color: #8190A5;
+  margin-top: 5px;
+}
+
+.notice {
+  border: 1px solid #665719;
+  background: #211E10;
+  color: #DCCB79;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 1.55;
+  margin-bottom: 19px;
+}
+
+.grid-two {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 19px;
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.panel-title {
+  font-size: 13px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.panel-sub {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.tag {
+  font-size: 9px;
+  color: var(--gold);
+  border: 1px solid #665719;
+  border-radius: 20px;
+  padding: 6px 9px;
+}
+
+.security-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+
+.security-row:last-child {
+  border-bottom: 0;
+}
+
+.empty-box {
+  border: 1px dashed #39475D;
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+  color: #8796AA;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.action-btn {
+  background: #18243A;
+  border: 1px solid #33435B;
+  border-radius: 9px;
+  color: #E6EBF2;
+  padding: 12px 10px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.action-btn b {
+  display: block;
+  color: var(--gold);
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.module-card {
+  background: #141F30;
+  border: 1px solid #2C3A50;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: left;
+  color: white;
+  min-height: 112px;
+}
+
+.module-card:hover {
+  border-color: #A88A00;
+  background: #19263A;
+}
+
+.module-number {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  font-weight: 900;
+}
+
+.module-name {
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 12px;
+  line-height: 1.35;
+}
+
+.module-desc {
+  font-size: 9px;
+  color: #8F9DB0;
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+.module-view {
+  display: none;
+}
+
+.module-view.active,
+.dashboard-view.active {
+  display: block;
+}
+
+.back-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: #C8D1DD;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 10px;
+  margin-bottom: 18px;
+}
+
+.footer {
+  color: #63738A;
+  text-align: center;
+  font-size: 9px;
+  padding: 24px 10px;
+  border-top: 1px solid #202C3E;
+  margin-top: 30px;
+}
+
+@media(max-width:900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:560px) {
+  .topbar {
+    height: 64px;
+    padding: 0 14px;
+  }
+
+  .main {
+    padding: 22px 13px 35px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .module-card {
+    padding: 12px;
+    min-height: 108px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">MB</div>
+    <div>
+      <div class="brand-name">MY<span>BANK</span></div>
+      <div class="brand-sub">SOVEREIGN COMMAND</div>
+    </div>
+  </div>
+
+  <div class="admin-chip">OWNER / ADMIN</div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="side-label">COMMAND CENTRE</div>
+
+  <button class="nav-btn active"
+    onclick="showPage('dashboard')">
+    <span class="nav-icon">⌂</span>
+    Executive Dashboard
+  </button>
+
+  <div class="side-label" style="margin-top:24px">
+    ADMINISTRATIVE DIVISIONS
+  </div>
+
+  <div id="sideModules"></div>
+
+  <div class="sidebar-note">
+    <strong class="gold">SECURE ADMIN AREA</strong>
+    <br>
+    Live account data and administrative actions
+    will be enabled after backend authentication
+    and permission checks are connected.
+  </div>
+</aside>
+
+<main class="main">
+
+<section id="dashboardPage" class="dashboard-view active">
+
+  <div class="crumb">
+    MYBANK / SOVEREIGN COMMAND / OVERVIEW
+  </div>
+
+  <div class="page-head">
+    <div>
+      <h1>Executive Dashboard</h1>
+      <p class="lead">
+        Central command overview for MyBank administration.
+      </p>
+    </div>
+
+    <div class="date-tag">
+      SYSTEM STATUS · <span class="gold">UI PREVIEW</span>
+    </div>
+  </div>
+
+  <div class="stats">
+
+    <div class="stat">
+      <div class="stat-label">TOTAL ACCOUNTS</div>
+      <div class="stat-value">—</div>
+      <div class="stat-foot">
+        Unique accounts with successful login
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">VIRTUAL CIRCULATION</div>
+      <div class="stat-value">RM —</div>
+      <div class="stat-foot">
+        Combined balance including Owner/Admin
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">COMPANIES</div>
+      <div class="stat-value">—</div>
+      <div class="stat-foot">Company records</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">PENDING ACTIONS</div>
+      <div class="stat-value">—</div>
+      <div class="stat-foot">Items requiring review</div>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    <strong>PREVIEW MODE:</strong>
+    Statistics are intentionally blank until the
+    backend is securely connected. No fake balances
+    or audit records are displayed.
+  </div>
+
+  <div class="grid-two">
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">GLOBAL SECURITY STATUS</h2>
+          <div class="panel-sub">
+            Platform-wide security overview
+          </div>
+        </div>
+        <span class="tag">AWAITING BACKEND</span>
+      </div>
+
+      <div class="security-row">
+        <span>Account protection checks</span>
+        <span class="gold">Prepared</span>
+      </div>
+
+      <div class="security-row">
+        <span>Session revocation monitoring</span>
+        <span class="gold">Not connected</span>
+      </div>
+
+      <div class="security-row">
+        <span>Suspension / ban enforcement</span>
+        <span class="gold">Not connected</span>
+      </div>
+
+      <div class="security-row">
+        <span>Audit event collection</span>
+        <span class="gold">Not connected</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">ADMIN QUICK ACCESS</h2>
+          <div class="panel-sub">Common admin areas</div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <button class="action-btn" onclick="showModule(1)">
+          <b>⌕</b>Account Lookup
+        </button>
+
+        <button class="action-btn" onclick="showModule(8)">
+          <b>▥</b>Analytics
+        </button>
+
+        <button class="action-btn" onclick="showModule(9)">
+          <b>≡</b>Audit & Logs
+        </button>
+
+        <button class="action-btn" onclick="showModule(5)">
+          <b>♙</b>Staff Admin
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">
+          SOVEREIGN COMMAND · 12 MODULES
+        </h2>
+        <div class="panel-sub">
+          Select a division to open its workspace
+        </div>
+      </div>
+      <span class="tag">OWNER CONTROL</span>
+    </div>
+
+    <div class="module-grid" id="moduleGrid"></div>
+  </section>
+
+  <section class="panel" style="margin-top:16px">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">ANNOUNCEMENTS & NEWS</h2>
+        <div class="panel-sub">
+          Administrative publishing centre
+        </div>
+      </div>
+      <span class="tag">NOT CONNECTED</span>
+    </div>
+
+    <div class="empty-box">
+      No announcement data loaded.
+      Publishing tools will be connected after
+      Admin authentication is implemented.
+    </div>
+  </section>
+
+</section>
+
+<section id="modulePage" class="module-view">
+  <button class="back-btn" onclick="showPage('dashboard')">
+    ← BACK TO DASHBOARD
+  </button>
+
+  <div class="crumb">
+    MYBANK / SOVEREIGN COMMAND / MODULE WORKSPACE
+  </div>
+
+  <div class="page-head">
+    <div>
+      <h1 id="moduleTitle">Module</h1>
+      <p class="lead" id="moduleDescription"></p>
+    </div>
+
+    <div class="date-tag">
+      MODULE <span class="gold" id="moduleNumber">01</span> / 12
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>WORKSPACE PREVIEW:</strong>
+    Live data and actions remain disabled until
+    secure backend permissions are implemented.
+  </div>
+
+  <div class="panel" id="moduleContent"></div>
+</section>
+
+<div class="footer">
+  MYBANK · SOVEREIGN COMMAND · PRIVATE ADMINISTRATIVE INTERFACE · © 2026
+</div>
+
+</main>
+</div>
+
+  <script>
+const ADMIN_MODULES = [
+  {
+    id: "01",
+    name: "Account Management",
+    desc: "Manage and review all MyBank accounts.",
+    icon: "👤",
+    items: [
+      "Account Directory",
+      "Account Search",
+      "Account Details",
+      "Account Verification"
+    ]
+  },
+  {
+    id: "02",
+    name: "Financial Control",
+    desc: "Monitor virtual circulation and account balances.",
+    icon: "💳",
+    items: [
+      "Balance Management",
+      "Virtual Circulation",
+      "Transaction Monitoring",
+      "Financial Overview"
+    ]
+  },
+  {
+    id: "03",
+    name: "Security Operations",
+    desc: "Manage account security and restrictions.",
+    icon: "🛡️",
+    items: [
+      "Security Monitoring",
+      "Account Restrictions",
+      "Suspension Control",
+      "Ban Management",
+      "Session Revocation"
+    ]
+  },
+  {
+    id: "04",
+    name: "Company Directorate",
+    desc: "Manage registered and community companies.",
+    icon: "🏢",
+    items: [
+      "Company Directory",
+      "Company Applications",
+      "Company Verification",
+      "Company Status"
+    ]
+  },
+  {
+    id: "05",
+    name: "Staff Administration",
+    desc: "Manage staff roles and administrative access.",
+    icon: "👥",
+    items: [
+      "Staff Directory",
+      "Staff Permissions",
+      "Role Management",
+      "Staff Activity"
+    ]
+  },
+  {
+    id: "06",
+    name: "News Management",
+    desc: "Manage announcements and platform news.",
+    icon: "📰",
+    items: [
+      "Create Announcement",
+      "Published News",
+      "Draft Announcements",
+      "News Archive"
+    ]
+  },
+  {
+    id: "07",
+    name: "Support Centre",
+    desc: "Manage customer support operations.",
+    icon: "🎧",
+    items: [
+      "Support Overview",
+      "Customer Enquiries",
+      "Support Records",
+      "Service Information"
+    ]
+  },
+  {
+    id: "08",
+    name: "Analytics & Reports",
+    desc: "Review platform statistics and reports.",
+    icon: "📊",
+    items: [
+      "Account Analytics",
+      "Financial Reports",
+      "Platform Statistics",
+      "Activity Reports"
+    ]
+  },
+  {
+    id: "09",
+    name: "Audit & Compliance",
+    desc: "Review administrative and security records.",
+    icon: "📋",
+    items: [
+      "Audit Log",
+      "Suspension Log",
+      "Ban Log",
+      "Compliance Records"
+    ]
+  },
+  {
+    id: "10",
+    name: "System Infrastructure",
+    desc: "Monitor MyBank system infrastructure.",
+    icon: "⚙️",
+    items: [
+      "System Status",
+      "Database Status",
+      "API Monitoring",
+      "Service Health"
+    ]
+  },
+  {
+    id: "11",
+    name: "Loan Management",
+    desc: "Review and manage virtual loan applications.",
+    icon: "🏦",
+    items: [
+      "Loan Applications",
+      "Application Review",
+      "Loan Records",
+      "Loan Status"
+    ]
+  },
+  {
+    id: "12",
+    name: "Support Ticket Management",
+    desc: "Review and manage submitted support tickets.",
+    icon: "🎫",
+    items: [
+      "Open Tickets",
+      "Pending Tickets",
+      "Resolved Tickets",
+      "Ticket Archive"
+    ]
+  }
+];
+
+const moduleGrid =
+  document.querySelector("#moduleGrid") ||
+  document.querySelector(".module-grid") ||
+  document.querySelector("#modulesGrid");
+
+const moduleWorkspace =
+  document.querySelector("#moduleWorkspace") ||
+  document.querySelector(".module-workspace") ||
+  document.querySelector("#workspace");
+
+function showModule(moduleId) {
+  const selected = ADMIN_MODULES.find(
+    module => module.id === moduleId
+  );
+
+  if (!selected || !moduleWorkspace) return;
+
+  moduleWorkspace.innerHTML = `
+    <div class="workspace-header">
+      <div>
+        <div class="workspace-eyebrow">
+          MODULE ${selected.id}
+        </div>
+        <h2>${selected.name}</h2>
+        <p>${selected.desc}</p>
+      </div>
+      <button class="back-button"
+        onclick="closeModule()">
+        Back to Modules
+      </button>
+    </div>
+
+    <div class="workspace-content">
+      <div class="workspace-notice">
+        <strong>Module Workspace</strong>
+        <p>
+          This module is currently in preview mode.
+          Backend integration is required before
+          administrative actions can be performed.
+        </p>
+      </div>
+
+      <div class="workspace-items">
+        ${selected.items.map(item => `
+          <div class="workspace-item">
+            <span>${item}</span>
+            <span class="item-arrow">›</span>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+
+  moduleWorkspace.style.display = "block";
+
+  if (moduleGrid) {
+    moduleGrid.style.display = "none";
+  }
+
+  moduleWorkspace.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function closeModule() {
+  if (moduleWorkspace) {
+    moduleWorkspace.style.display = "none";
+  }
+
+  if (moduleGrid) {
+    moduleGrid.style.display = "";
+  }
+}
+
+function renderAdminModules() {
+  if (!moduleGrid) {
+    console.warn("Module grid element not found.");
+    return;
+  }
+
+  moduleGrid.innerHTML = ADMIN_MODULES.map(module => `
+    <button
+      class="module-card"
+      type="button"
+      onclick="showModule('${module.id}')"
+    >
+      <div class="module-card-top">
+        <span class="module-icon">${module.icon}</span>
+        <span class="module-number">
+          ${module.id}
+        </span>
+      </div>
+
+      <h3>${module.name}</h3>
+      <p>${module.desc}</p>
+
+      <div class="module-card-footer">
+        <span>Open Module</span>
+        <span>›</span>
+      </div>
+    </button>
+  `).join("");
+}
+
+renderAdminModules();
+  </script>
+
+  <style>
+.workspace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.workspace-eyebrow {
+  color: #F5C400;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.workspace-header h2 {
+  color: #fff;
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.workspace-header p {
+  color: #9CA3AF;
+  font-size: 13px;
+  margin: 0;
+}
+
+.back-button {
+  background: #F5C400;
+  color: #080F1D;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.workspace-content {
+  background: #111827;
+  border: 1px solid #263246;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.workspace-notice {
+  background: #1B2638;
+  border: 1px solid #34445B;
+  border-left: 4px solid #F5C400;
+  border-radius: 9px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.workspace-notice strong {
+  color: #F5C400;
+  font-size: 13px;
+}
+
+.workspace-notice p {
+  color: #AEB8C8;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 8px 0 0;
+}
+
+.workspace-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.workspace-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0B1423;
+  border: 1px solid #263246;
+  border-radius: 9px;
+  padding: 15px;
+  color: #E5E7EB;
+  font-size: 13px;
+}
+
+.item-arrow {
+  color: #F5C400;
+  font-size: 22px;
+}
+
+.module-card {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.module-card:hover {
+  border-color: #F5C400;
+  transform: translateY(-2px);
+}
+
+.module-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #F5C400;
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 18px;
+}
+
+.module-number {
+  color: #F5C400;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .workspace-items {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-content {
+    padding: 13px;
+  }
+
+  .workspace-header h2 {
+    font-size: 21px;
+  }
+}
+</style>
+
+<script>
+const ADMIN_API =
+  "https://mybank-backend.nazmi00742.workers.dev";
+
+async function checkAdminSystem() {
+  const statusElement =
+    document.querySelector("#systemStatus");
+
+  if (!statusElement) return;
+
+  try {
+    const response = await fetch(
+      ADMIN_API + "/health"
+    );
+
+    if (!response.ok) {
+      throw new Error("Service unavailable");
+    }
+
+    const data = await response.json();
+
+    statusElement.textContent =
+      data.status === "online"
+        ? "SYSTEM ONLINE"
+        : "SYSTEM STATUS UNKNOWN";
+
+  } catch (error) {
+    statusElement.textContent =
+      "CONNECTION UNAVAILABLE";
+  }
+}
+
+function updateClock() {
+  const clock = document.querySelector("#adminClock");
+
+  if (!clock) return;
+
+  clock.textContent = new Date().toLocaleString(
+    "en-MY",
+    {
+      dateStyle: "medium",
+      timeStyle: "medium"
+    }
+  );
+}
+
+function adminLogout() {
+  const confirmed = confirm(
+    "Are you sure you want to leave Sovereign Command?"
+  );
+
+  if (!confirmed) return;
+
+  window.location.href = "index.html";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderAdminModules();
+  checkAdminSystem();
+  updateClock();
+
+  setInterval(updateClock, 1000);
+
+  const logoutButton =
+    document.querySelector("#adminLogout");
+
+  if (logoutButton) {
+    logoutButton.addEventListener(
+      "click",
+      adminLogout
+    );
+  }
+});
+</script>
+</body>
+</html>
+
