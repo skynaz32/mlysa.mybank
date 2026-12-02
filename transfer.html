@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10264B">
+<title>MyBank | Transfer</title>
+
+<style>
+:root {
+  --navy:#10264B;
+  --yellow:#F5C400;
+  --bg:#F2F4F8;
+  --muted:#718096;
+}
+* {
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:#17243A;
+}
+header {
+  background:var(--navy);
+  border-bottom:3px solid var(--yellow);
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.brand {
+  color:white;
+  font-size:23px;
+  font-weight:900;
+  text-decoration:none;
+}
+.brand span {color:var(--yellow)}
+.back {
+  color:var(--yellow);
+  text-decoration:none;
+  font-size:12px;
+  font-weight:bold;
+}
+.container {
+  max-width:650px;
+  margin:28px auto;
+  padding:0 16px;
+}
+.eyebrow {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.5px;
+  font-weight:bold;
+}
+h1 {
+  color:var(--navy);
+  margin-bottom:5px;
+  font-size:27px;
+}
+.subtitle {
+  color:var(--muted);
+  font-size:13px;
+}
+.balance-card {
+  background:linear-gradient(125deg,#0B1D39,#18365F,#10264B);
+  color:white;
+  border:1px solid #C7A53E;
+  border-radius:16px;
+  padding:22px;
+  margin:22px 0;
+}
+.balance-card span {
+  display:block;
+  color:#D8E1EF;
+  font-size:10px;
+  letter-spacing:1px;
+}
+.balance-card strong {
+  display:block;
+  font-size:29px;
+  margin:12px 0;
+  color:var(--yellow);
+}
+.balance-card small {
+  color:#D8E1EF;
+  font-size:11px;
+}
+.panel {
+  background:white;
+  border:1px solid #E5EAF1;
+  border-radius:15px;
+  padding:20px;
+  margin-bottom:16px;
+}
+.panel h2 {
+  color:var(--navy);
+  font-size:18px;
+  margin-top:0;
+}
+.muted {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
+label {
+  display:block;
+  color:var(--navy);
+  font-size:12px;
+  font-weight:bold;
+  margin:19px 0 8px;
+}
+input,textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #DCE2EA;
+  border-radius:9px;
+  font-size:14px;
+  outline:none;
+  background:#FAFBFD;
+}
+input:focus,textarea:focus {
+  border-color:var(--yellow);
+}
+textarea {
+  min-height:85px;
+  resize:vertical;
+}
+.summary {
+  background:#F5F7FA;
+  padding:14px;
+  border-radius:10px;
+  margin-top:20px;
+}
+.summary div {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:5px 0;
+  font-size:12px;
+}
+.summary strong {color:var(--navy)}
+.primary {
+  width:100%;
+  border:0;
+  border-radius:9px;
+  background:var(--yellow);
+  color:var(--navy);
+  padding:15px;
+  font-size:12px;
+  font-weight:900;
+  margin-top:17px;
+}
+.secondary {
+  width:100%;
+  padding:12px;
+  border:1px solid #DCE2EA;
+  background:white;
+  color:var(--navy);
+  border-radius:9px;
+  margin-top:9px;
+  font-weight:bold;
+}
+.message {
+  font-size:12px;
+  line-height:1.5;
+}
+.safety {
+  font-size:11px;
+  line-height:1.6;
+  color:var(--muted);
+}
+.safety strong {color:var(--navy)}
+.overlay {
+  position:fixed;
+  inset:0;
+  background:#07152B99;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:10;
+}
+.dialog {
+  width:100%;
+  max-width:420px;
+  background:white;
+  border-radius:15px;
+  padding:21px;
+  font-size:13px;
+  line-height:1.5;
+}
+.dialog h2 {color:var(--navy)}
+.warning {
+  color:#9B5B00;
+  background:#FFF5D6;
+  padding:11px;
+  border-radius:8px;
+}
+.hidden {display:none!important}
+@media(max-width:480px) {
+  header {padding:15px}
+  .container {margin-top:22px}
+  .panel {padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="index.html">My<span>Bank</span></a>
+  <a class="back" href="index.html">← Dashboard</a>
+</header>
+
+<main class="container">
+
+  <p class="eyebrow">MYBANK / SERVICES</p>
+  <h1>Money Transfer</h1>
+  <p class="subtitle">Pindahan Wang Maya</p>
+
+  <section class="balance-card">
+    <span>AVAILABLE BALANCE / BAKI TERSEDIA</span>
+    <strong id="balance">Loading...</strong>
+    <small id="accountNumber">Account: -</small>
+  </section>
+
+  <section class="panel">
+    <h2>Transfer Details</h2>
+    <p class="muted">
+      Enter the recipient's MyBank account details.
+    </p>
+
+    <form id="transferForm">
+
+      <label for="recipient">Recipient Account Number</label>
+      <input
+        id="recipient"
+        type="text"
+        placeholder="Enter account number"
+        maxlength="40"
+        required
+      >
+
+      <label for="amount">Amount (RM)</label>
+      <input
+        id="amount"
+        type="number"
+        placeholder="0.00"
+        min="0.01"
+        step="0.01"
+        required
+      >
+
+      <label for="note">Description / Catatan</label>
+      <textarea
+        id="note"
+        maxlength="120"
+        placeholder="Optional description"
+      ></textarea>
+
+      <div class="summary">
+        <div>
+          <span>Transfer amount</span>
+          <strong id="preview">RM 0.00</strong>
+        </div>
+        <div>
+          <span>Transfer fee</span>
+          <strong>RM 0.00</strong>
+        </div>
+      </div>
+
+      <button class="primary" type="submit">
+        REVIEW TRANSFER →
+      </button>
+
+    </form>
+
+    <p id="message" class="message" role="status"></p>
+  </section>
+
+  <section class="panel safety">
+    <strong>Important / Penting</strong>
+    <p>
+      Pastikan nombor akaun penerima betul sebelum
+      mengesahkan pindahan.
+    </p>
+    <p>
+      MyBank ialah platform kewangan maya komuniti,
+      bukan bank berlesen.
+    </p>
+  </section>
+
+</main>
+
+  
+<script>
+const API = "https://mybank-backend.nazmi00742.workers.dev";
+
+const token =
+  localStorage.getItem("mybank_token") ||
+  localStorage.getItem("mybank_session") ||
+  "";
+
+const balanceEl = document.getElementById("balance");
+const accountEl = document.getElementById("accountNumber");
+const amountEl = document.getElementById("amount");
+const recipientEl = document.getElementById("recipient");
+const noteEl = document.getElementById("note");
+const messageEl = document.getElementById("message");
+
+let accountBalance = 0;
+let currentAccount = null;
+
+function money(value) {
+  return "RM " + Number(value || 0).toLocaleString("en-MY", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+async function loadAccount() {
+  if (!token) {
+    balanceEl.textContent = "Login required";
+    messageEl.textContent =
+      "Please log in before using Transfer.";
+    return;
+  }
+
+  try {
+    const response = await fetch(API + "/auth/me", {
+      headers: {
+        Authorization: "Bearer " + token
+      }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success || !data.account) {
+      throw new Error("Session verification failed.");
+    }
+
+    currentAccount = data.account;
+
+    if (
+      String(currentAccount.status).toUpperCase() !== "ACTIVE"
+    ) {
+      throw new Error("Your account is not active.");
+    }
+
+    accountBalance = Number(currentAccount.balance || 0);
+
+    balanceEl.textContent = money(accountBalance);
+
+    accountEl.textContent =
+      "Account: " +
+      (currentAccount.account_number || "-");
+
+  } catch (error) {
+    balanceEl.textContent = "Unavailable";
+    messageEl.textContent =
+      error.message || "Unable to load account.";
+  }
+}
+
+amountEl.addEventListener("input", () => {
+  const amount = Number(amountEl.value);
+
+  document.getElementById("preview").textContent =
+    money(amount > 0 ? amount : 0);
+});
+
+document.getElementById("transferForm")
+.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (!currentAccount) {
+    messageEl.textContent =
+      "Account verification is required.";
+    return;
+  }
+
+  const recipient = recipientEl.value.trim();
+  const amount = Number(amountEl.value);
+  const note = noteEl.value.trim();
+
+  if (!recipient || recipient.length < 3) {
+    messageEl.textContent =
+      "Enter a valid recipient account number.";
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    messageEl.textContent =
+      "Enter a valid transfer amount.";
+    return;
+  }
+
+  if (amount > accountBalance) {
+    messageEl.textContent =
+      "Insufficient available balance.";
+    return;
+  }
+
+  if (
+    recipient === String(currentAccount.account_number)
+  ) {
+    messageEl.textContent =
+      "You cannot transfer to your own account.";
+    return;
+  }
+
+  messageEl.textContent =
+    "Your details are valid. Backend transfer service is not connected yet.";
+});
+
+loadAccount();
+      </script>
+  
+
