@@ -1,0 +1,856 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyBank Management</title>
+
+<style>
+:root {
+  --navy: #10264B;
+  --yellow: #F5C400;
+  --bg: #F1F3F7;
+  --white: #FFFFFF;
+  --text: #172033;
+  --muted: #718096;
+  --border: #E1E5ED;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 20px;
+  border-bottom: 4px solid var(--yellow);
+}
+
+.header-content {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.header-subtitle {
+  color: #D5DFEF;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.layout {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 0 14px;
+}
+
+.account-bar {
+  background: white;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.account-role {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 15px;
+  font-weight: bold;
+  cursor: pointer;
+  background: var(--navy);
+  color: white;
+}
+
+button.yellow {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+button.danger {
+  background: #B42318;
+  color: white;
+}
+
+.navigation {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.navigation button {
+  background: white;
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+
+.navigation button.active {
+  background: var(--navy);
+  color: white;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 15px;
+}
+
+.card h2 {
+  font-size: 18px;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.stat {
+  background: #F7F8FA;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat-value {
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 7px 0 14px;
+  font-size: 14px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.notice {
+  background: #FFF8D8;
+  border: 1px solid #F0D878;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  .brand {
+    font-size: 19px;
+  }
+  .card {
+    padding: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="brand">MyBank Management</div>
+    <div class="header-subtitle">
+      Private Management Control Center
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+<div id="accessScreen" class="card">
+  <h2>Restricted Access</h2>
+  <div class="notice" id="accessMessage">
+    Verifying your MyBank account...
+  </div>
+</div>
+
+<div id="managementApp" class="hidden">
+
+  <div class="account-bar">
+    <div>
+      <strong id="displayName">Management User</strong>
+      <div class="account-role" id="displayRole">
+        Management Access
+      </div>
+    </div>
+
+    <button class="danger" onclick="logout()">
+      Logout
+    </button>
+  </div>
+
+  <div class="navigation">
+    <button class="active" onclick="showPage('overview',this)">
+      Overview
+    </button>
+
+    <button data-permission="accounts"
+      onclick="showPage('accounts',this)">
+      Accounts
+    </button>
+
+    <button data-permission="transactions"
+      onclick="showPage('transactions',this)">
+      Transactions
+    </button>
+
+    <button data-permission="staff"
+      onclick="showPage('staff',this)">
+      Admin / Staff
+    </button>
+
+    <button data-role="owner"
+      onclick="showPage('owner',this)">
+      Owner Access
+    </button>
+
+    <button data-permission="audit"
+      onclick="showPage('audit',this)">
+      Audit Logs
+    </button>
+  </div>
+
+  <section id="overview" class="page">
+    <div class="card">
+      <h2>Management Overview</h2>
+      <p>Welcome to MyBank Management Control Center.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Your Role</div>
+        <div class="stat-value" id="roleValue">—</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-label">Account Number</div>
+        <div class="stat-value" id="accountValue">—</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-label">Access Status</div>
+        <div class="stat-value">Private</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="accounts" class="page hidden">
+    <div class="card">
+      <h2>Account Management</h2>
+      <p>Manage and monitor MyBank customer accounts.</p>
+      <div id="accountResult" class="notice">
+        Account management API pending connection.
+      </div>
+    </div>
+  </section>
+
+  <section id="transactions" class="page hidden">
+    <div class="card">
+      <h2>Transaction Monitoring</h2>
+      <p>Monitor customer transaction activity.</p>
+      <div class="notice">
+        Transaction monitoring API pending connection.
+      </div>
+    </div>
+  </section>
+
+  <section id="staff" class="page hidden">
+    <div class="card">
+      <h2>Admin & Staff Management</h2>
+      <p>Manage management team access.</p>
+    </div>
+  </section>
+
+  <section id="owner" class="page hidden">
+    <div class="card">
+      <h2>Owner Access Management</h2>
+      <p>Grant or revoke access to the Owner Dashboard.</p>
+    </div>
+  </section>
+
+  <section id="audit" class="page hidden">
+    <div class="card">
+      <h2>Audit Logs</h2>
+      <p>Review management and account activity.</p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  MyBank Community Finance · Private Management System
+</footer>
+
+  
+<script>
+const API_BASE =
+"https://mybank-backend.nazmi00742.workers.dev";
+
+let currentUser = null;
+
+function getToken() {
+  return localStorage.getItem("mybank_token") ||
+         localStorage.getItem("mybank_session") ||
+         "";
+}
+
+async function apiRequest(path, options = {}) {
+  const token = getToken();
+
+  const headers = {
+    "Content-Type": "application/json",
+    ...(options.headers || {})
+  };
+
+  if (token) {
+    headers.Authorization = "Bearer " + token;
+  }
+
+  const response = await fetch(API_BASE + path, {
+    ...options,
+    headers
+  });
+
+  let data = {};
+
+  try {
+    data = await response.json();
+  } catch (error) {}
+
+  if (!response.ok) {
+    throw new Error(data.error || "Request failed");
+  }
+
+  return data;
+}
+
+function showAccessError(message) {
+  document.getElementById("accessMessage").textContent =
+    message;
+
+  document.getElementById("accessMessage").style.background =
+    "#FFF0F0";
+
+  document.getElementById("accessMessage").style.color =
+    "#8B1D1D";
+}
+
+async function verifyManagementAccess() {
+  const token = getToken();
+
+  if (!token) {
+    showAccessError("Please login to your MyBank account first.");
+    return;
+  }
+
+  try {
+    const data = await apiRequest("/management/access");
+
+    if (
+      data.authorized !== true ||
+      !["owner", "admin", "staff"].includes(data.role)
+    ) {
+      throw new Error("You do not have management access.");
+    }
+
+    currentUser = data;
+
+    document.getElementById("accessScreen")
+      .classList.add("hidden");
+
+    document.getElementById("managementApp")
+      .classList.remove("hidden");
+
+    document.getElementById("displayName").textContent =
+      data.display_name || "Management User";
+
+    document.getElementById("displayRole").textContent =
+      data.role.toUpperCase() + " · Private Access";
+
+    document.getElementById("roleValue").textContent =
+      data.role.toUpperCase();
+
+    document.getElementById("accountValue").textContent =
+      data.account_number || "—";
+
+    applyPermissions(data);
+
+  } catch (error) {
+    showAccessError(
+      error.message +
+      " Contact the MyBank Owner if you believe this is incorrect."
+    );
+  }
+}
+
+function applyPermissions(user) {
+  const role = user.role;
+  const permissions = user.permissions || [];
+
+  document.querySelectorAll("[data-role]").forEach(element => {
+    const requiredRole = element.dataset.role;
+
+    if (role !== requiredRole && role !== "owner") {
+      element.classList.add("hidden");
+    }
+  });
+
+  document.querySelectorAll("[data-permission]").forEach(element => {
+    const permission = element.dataset.permission;
+
+    if (
+      role !== "owner" &&
+      !permissions.includes(permission)
+    ) {
+      element.classList.add("hidden");
+    }
+  });
+
+  document.querySelectorAll("[data-role-section]").forEach(element => {
+    const requiredRole = element.dataset.roleSection;
+
+    if (role !== requiredRole && role !== "owner") {
+      element.classList.add("hidden");
+    }
+  });
+}
+
+function showPage(pageId, button) {
+  const target = document.getElementById(pageId);
+
+  if (!target || !currentUser) return;
+
+  const role = currentUser.role;
+  const permissions = currentUser.permissions || [];
+
+  const pagePermissions = {
+    accounts: "accounts",
+    transactions: "transactions",
+    staff: "staff",
+    audit: "audit"
+  };
+
+  const requiredPermission = pagePermissions[pageId];
+
+  if (
+    pageId === "owner" && role !== "owner"
+  ) {
+    return;
+  }
+
+  if (
+    requiredPermission &&
+    role !== "owner" &&
+    !permissions.includes(requiredPermission)
+  ) {
+    return;
+  }
+
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  target.classList.remove("hidden");
+
+  document.querySelectorAll(".navigation button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+}
+
+async function logout() {
+  try {
+    await apiRequest("/auth/logout", {
+      method: "POST"
+    });
+  } catch (error) {}
+
+  localStorage.removeItem("mybank_token");
+  localStorage.removeItem("mybank_session");
+
+  location.href = "login.html";
+}
+
+verifyManagementAccess();
+
+  
+async function grantTeamAccess() {
+  if (!currentUser || currentUser.role !== "owner") {
+    document.getElementById("teamMessage").textContent =
+      "Only the primary Owner can grant Admin or Staff access.";
+    return;
+  }
+
+  const discordId =
+    document.getElementById("teamDiscord").value.trim();
+
+  const role =
+    document.getElementById("teamRole").value;
+
+  const permissions = Array.from(
+    document.querySelectorAll(".teamPermission:checked")
+  ).map(item => item.value);
+
+  const message = document.getElementById("teamMessage");
+
+  if (!/^\d{17,20}$/.test(discordId)) {
+    message.textContent = "Enter a valid Discord User ID.";
+    return;
+  }
+
+  try {
+    const result = await apiRequest(
+      "/management/access/grant",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          discord_user_id: discordId,
+          role: role,
+          permissions: permissions
+        })
+      }
+    );
+
+    message.textContent =
+      result.message || "Access request completed.";
+
+  } catch (error) {
+    message.textContent =
+      "Not completed: " + error.message;
+  }
+}
+
+async function revokeTeamAccess() {
+  if (!currentUser || currentUser.role !== "owner") {
+    document.getElementById("revokeMessage").textContent =
+      "Only the primary Owner can revoke access.";
+    return;
+  }
+
+  const discordId =
+    document.getElementById("revokeDiscord").value.trim();
+
+  const message =
+    document.getElementById("revokeMessage");
+
+  if (!/^\d{17,20}$/.test(discordId)) {
+    message.textContent = "Enter a valid Discord User ID.";
+    return;
+  }
+
+  try {
+    const result = await apiRequest(
+      "/management/access/revoke",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          discord_user_id: discordId
+        })
+      }
+    );
+
+    message.textContent =
+      result.message || "Revocation request completed.";
+
+  } catch (error) {
+    message.textContent =
+      "Not completed: " + error.message;
+  }
+}
+
+  
+async function grantOwnerAccess() {
+  if (!currentUser || currentUser.role !== "owner") {
+    return alert("Primary Owner access required.");
+  }
+
+  const discordId =
+    document.getElementById("ownerDiscord").value.trim();
+
+  if (!/^\d{17,20}$/.test(discordId)) {
+    return alert("Enter a valid Discord User ID.");
+  }
+
+  try {
+    const result = await apiRequest(
+      "/management/owner-access",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          action: "grant",
+          discord_user_id: discordId
+        })
+      }
+    );
+
+    alert(result.message || "Owner access request completed.");
+  } catch (error) {
+    alert("Not completed: " + error.message);
+  }
+}
+
+async function revokeOwnerAccess() {
+  if (!currentUser || currentUser.role !== "owner") {
+    return alert("Primary Owner access required.");
+  }
+
+  const discordId =
+    document.getElementById("ownerDiscord").value.trim();
+
+  if (!/^\d{17,20}$/.test(discordId)) {
+    return alert("Enter a valid Discord User ID.");
+  }
+
+  if (!confirm("Revoke this user's Owner Dashboard access?")) {
+    return;
+  }
+
+  try {
+    const result = await apiRequest(
+      "/management/owner-access",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          action: "revoke",
+          discord_user_id: discordId
+        })
+      }
+    );
+
+    alert(result.message || "Owner access revocation completed.");
+  } catch (error) {
+    alert("Not completed: " + error.message);
+  }
+}
+
+  
+function openTaxPanel() {
+  if (
+    currentUser &&
+    (
+      currentUser.role === "owner" ||
+      (currentUser.permissions || []).includes("tax")
+    )
+  ) {
+    location.href = "tax-panel.html";
+  } else {
+    alert("You do not have Tax Panel permission.");
+  }
+}
+
+function openBillPanel() {
+  if (
+    currentUser &&
+    (
+      currentUser.role === "owner" ||
+      (currentUser.permissions || []).includes("bill")
+    )
+  ) {
+    location.href = "bill-panel.html";
+  } else {
+    alert("You do not have Bill Panel permission.");
+  }
+}
+
+
+function buildManagementUI() {
+  const staff = document.getElementById("staff");
+  const owner = document.getElementById("owner");
+
+  if (staff) {
+    staff.innerHTML = `
+      <div class="card">
+        <h2>Admin & Staff Management</h2>
+        <p>Manage team access and permissions.</p>
+      </div>
+
+      <div class="card">
+        <h2>Grant Admin / Staff Access</h2>
+
+        <label>Discord User ID</label>
+        <input id="teamDiscord" placeholder="Discord User ID">
+
+        <label>Role</label>
+        <select id="teamRole">
+          <option value="admin">Admin</option>
+          <option value="staff">Staff</option>
+        </select>
+
+        <label>Permissions</label>
+        <div>
+          <label><input type="checkbox" class="teamPermission" value="accounts"> Accounts</label><br>
+          <label><input type="checkbox" class="teamPermission" value="transactions"> Transactions</label><br>
+          <label><input type="checkbox" class="teamPermission" value="staff"> Staff Management</label><br>
+          <label><input type="checkbox" class="teamPermission" value="audit"> Audit Logs</label><br>
+          <label><input type="checkbox" class="teamPermission" value="tax"> Tax Panel</label><br>
+          <label><input type="checkbox" class="teamPermission" value="bill"> Bill Panel</label>
+        </div>
+
+        <br>
+        <button class="yellow" onclick="grantTeamAccess()">Grant Access</button>
+        <p id="teamMessage"></p>
+      </div>
+
+      <div class="card">
+        <h2>Revoke Access</h2>
+        <label>Discord User ID</label>
+        <input id="revokeDiscord" placeholder="Discord User ID">
+        <button class="danger" onclick="revokeTeamAccess()">Revoke Access</button>
+        <p id="revokeMessage"></p>
+      </div>
+    `;
+  }
+
+  if (owner) {
+    owner.innerHTML = `
+      <div class="card">
+        <h2>Owner Dashboard Access</h2>
+        <div class="notice">
+          Only the primary Owner can grant or revoke additional Owner Dashboard access.
+          This does not transfer primary ownership.
+        </div>
+
+        <label>Discord User ID</label>
+        <input id="ownerDiscord" placeholder="Discord User ID">
+
+        <button class="yellow" onclick="grantOwnerAccess()">Grant Owner Access</button>
+        <button class="danger" onclick="revokeOwnerAccess()">Revoke Owner Access</button>
+      </div>
+    `;
+  }
+
+  const nav = document.querySelector(".navigation");
+
+  if (nav && !document.getElementById("taxNav")) {
+    const tax = document.createElement("button");
+    tax.id = "taxNav";
+    tax.textContent = "Tax Panel";
+    tax.dataset.permission = "tax";
+    tax.onclick = openTaxPanel;
+    nav.appendChild(tax);
+
+    const bill = document.createElement("button");
+    bill.id = "billNav";
+    bill.textContent = "Bill Panel";
+    bill.dataset.permission = "bill";
+    bill.onclick = openBillPanel;
+    nav.appendChild(bill);
+  }
+}
+
+buildManagementUI();
+
+
+// MYBANK MANAGEMENT SECURITY
+
+function enforcePrivateAccess() {
+  if (!currentUser) {
+    document.getElementById("managementApp")
+      .classList.add("hidden");
+
+    document.getElementById("accessScreen")
+      .classList.remove("hidden");
+
+    return;
+  }
+
+  const allowedRoles = ["owner", "admin", "staff"];
+
+  if (!allowedRoles.includes(currentUser.role)) {
+    currentUser = null;
+    showAccessError("Unauthorized management access.");
+  }
+}
+
+// Prevent unauthorized role navigation in the interface.
+function hasPermission(permission) {
+  if (!currentUser) return false;
+
+  if (currentUser.role === "owner") return true;
+
+  return (currentUser.permissions || [])
+    .includes(permission);
+}
+
+function requireOwner() {
+  if (!currentUser || currentUser.role !== "owner") {
+    alert("Primary Owner permission required.");
+    return false;
+  }
+
+  return true;
+}
+
+// Do not store management permissions in localStorage.
+// Backend remains the authority for every protected action.
+window.addEventListener("pageshow", function() {
+  enforcePrivateAccess();
+});
+   
+</script>
+</body>
+</html>
+
