@@ -378,8 +378,12 @@ function showNotice(message){
   el.textContent=message;el.classList.remove("hidden");
   clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.classList.add("hidden"),3200);
 }
-function findSessionToken(){
-  return sessionStorage.getItem("mybank_token")||sessionStorage.getItem("mybank_session")||"";
+
+  function findSessionToken(){
+  return localStorage.getItem("mybank_token") ||
+         localStorage.getItem("mybank_session") ||
+         "";
+    }
 }
 function money(value){
   return "RM "+Number(value||0).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -517,10 +521,9 @@ async function logout(){
   if(token){
     try{await fetch(API+"/auth/logout",{method:"POST",headers:{Authorization:"Bearer "+token}});}catch(e){}
   }
-  sessionStorage.removeItem("mybank_token");
-  sessionStorage.removeItem("mybank_session");
-  sessionStorage.removeItem("mybank_account");
-  window.location.href="login.html";
+  localStorage.removeItem("mybank_token");
+  localStorage.removeItem("mybank_session");
+  localStorage.removeItem("mybank_account");
 }
 loadDashboard();
 </script>
