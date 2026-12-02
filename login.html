@@ -449,12 +449,12 @@ async function exchangeLoginCode() {
       throw new Error(result.error || "Login verification failed");
     }
 
-    sessionStorage.setItem("mybank_session", result.token);
-    sessionStorage.setItem("mybank_token", result.token);
-    sessionStorage.setItem(
-      "mybank_account",
-      JSON.stringify(result.account)
-    );
+    localStorage.setItem("mybank_session", result.token);
+    localStorage.setItem("mybank_token", result.token);
+    localStorage.setItem(
+         "mybank_account",
+   JSON.stringify(result.account)
+);
 
     const account = result.account;
 
