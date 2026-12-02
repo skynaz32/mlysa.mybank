@@ -384,6 +384,7 @@ function showNotice(message){
            localStorage.getItem("mybank_session") ||
          "";
 }
+  
 function money(value){
   return "RM "+Number(value||0).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
 }
