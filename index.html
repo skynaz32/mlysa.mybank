@@ -108,7 +108,11 @@ button{font:inherit}
 .mb-emblem span{font-size:19px;font-weight:900;color:var(--yellow);letter-spacing:-1px}
 .card-status{display:inline-flex;align-items:center;gap:6px;font-size:9px;color:#EAF2F9;margin-top:14px}
 .status-dot{width:6px;height:6px;border-radius:50%;background:#53D58A}
-.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.quick-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
 .quick-action{
   min-height:91px;background:#fff;border:1px solid #E7EBF1;border-radius:13px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
@@ -175,6 +179,7 @@ button{font:inherit}
   .dashboard-left,.dashboard-right{min-width:0}
   .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
 @media(max-width:560px){
   .site-header{padding:15px 17px}
   .brand{font-size:23px}
@@ -184,10 +189,24 @@ button{font:inherit}
   .balance{font-size:29px}
   .footer-inner{grid-template-columns:1fr}
   .account-details{grid-template-columns:1fr 1fr}
+
+  /* QUICK ACTION MOBILE FIX */
+  .quick-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .quick-action{
+    min-height:85px;
+    padding:12px 8px;
+    font-size:12px;
+  }
+
+  .quick-icon{
+    width:38px;
+    height:38px;
+  }
 }
-</style>
-</head>
-<body>
 
 <header class="site-header">
   <div class="brand-wrap">
