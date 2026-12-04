@@ -1,82 +1,45 @@
-/* MYBANK QUICK ACTIONS
-   Demo functions for Owner testing.
-   Backend integration will be added during major update.
-*/
+window.serviceNotice = function(name) {
+  const key = String(name || "").toLowerCase();
 
-function serviceNotice(name) {
-  const service = String(name || "").toLowerCase();
+  const services = {
+    "tax": [
+      "Tax Services",
+      "Simulated MyBank community tax service is ready for demonstration."
+    ],
+    "pay bills": [
+      "Pay Bills",
+      "MyBank community bill payment demonstration."
+    ],
+    "bill payment": [
+      "Pay Bills",
+      "MyBank community bill payment demonstration."
+    ],
+    "receipts": [
+      "Receipts",
+      "Your receipt history section is ready for demonstration."
+    ],
+    "sos money": [
+      "SOS Money",
+      "SOS Money request preview is ready."
+    ],
+    "check card": [
+      "Check Card",
+      "MyBank card information section is ready for demonstration."
+    ]
+  };
 
-  switch (service) {
-    case "transfer":
-      window.location.href = "transfer.html";
-      break;
-
-    case "tax":
-      showQuickAction(
-        "Tax Services",
-        "MyBank simulated community tax service.\n\nPayment processing will be available in the major update."
-      );
-      break;
-
-    case "pay bills":
-    case "bill payment":
-    case "bills":
-      showQuickAction(
-        "Pay Bills",
-        "MyBank community bill payment service.\n\nBill processing will be available in the major update."
-      );
-      break;
-
-    case "receipts":
-      showQuickAction(
-        "Receipts",
-        "Your payment receipts will be displayed here after backend integration."
-      );
-      break;
-
-    case "sos money":
-    case "sos":
-      const amount = prompt("SOS Money\n\nEnter requested amount (RM):");
-      if (amount === null) return;
-
-      if (!amount || !Number.isFinite(Number(amount)) || Number(amount) <= 0) {
-        alert("Please enter a valid amount.");
-        return;
-      }
-
-      const reason = prompt("Enter your request reason:");
-      if (reason === null) return;
-
-      if (!reason.trim()) {
-        alert("Please enter a reason.");
-        return;
-      }
-
-      alert(
-        "SOS Money request preview\n\n" +
-        "Amount: RM" + Number(amount).toFixed(2) +
-        "\nReason: " + reason +
-        "\n\nDemo only. Request has NOT been submitted."
-      );
-      break;
-
-    case "check card":
-    case "card":
-      showQuickAction(
-        "Check Card",
-        "MyBank Card Status\n\nCard information will be loaded from your account after backend integration."
-      );
-      break;
-
-    default:
-      showQuickAction(
-        name || "MyBank Service",
-        "This service is being prepared for the MyBank major update."
-      );
+  if (key === "transfer") {
+    window.location.href = "transfer.html";
+    return;
   }
-}
 
-function showQuickAction(title, message) {
-  alert(title + "\n\n" + message);
-}
-        
+  const item = services[key];
+
+  if (item) {
+    alert(item[0] + "\n\n" + item[1] +
+      "\n\nDEMO MODE — No real transaction processed.");
+  } else {
+    alert("MyBank Service\n\n" + name +
+      "\n\nDemo mode.");
+  }
+};
