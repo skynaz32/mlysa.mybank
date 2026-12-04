@@ -1,0 +1,560 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<meta name="theme-color" content="#10264B">  
+<title>MyBank | Main</title>  
+<style>  
+:root{  
+  --navy:#10264B;--navy2:#18365F;--yellow:#F5C400;--yellow2:#D9A900;  
+  --bg:#F2F4F8;--white:#FFFFFF;--muted:#718096;--line:#E5EAF1;  
+  --green:#16834A;--red:#B42332;  
+}  
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}  
+body{margin:0;background:var(--bg);color:#17243A}  
+button{font:inherit}  
+.site-header{  
+  background:var(--navy);color:var(--white);padding:17px 5%;  
+  display:flex;align-items:center;justify-content:space-between;gap:14px;  
+  border-bottom:3px solid var(--yellow);position:relative;z-index:20;  
+}  
+.brand-wrap{display:flex;align-items:center;gap:11px;min-width:0}  
+.brand-mark{  
+  width:40px;height:40px;border-radius:11px;background:var(--yellow);  
+  color:var(--navy);display:grid;place-items:center;font-size:23px;font-weight:900;  
+  box-shadow:0 4px 14px #F5C40035;flex:none  
+}  
+.brand{font-size:25px;line-height:1;font-weight:800;letter-spacing:-.6px;color:var(--yellow)}  
+.subtitle{font-size:9px;letter-spacing:1.35px;color:#E5EAF2;margin-top:6px}  
+.menu-wrap{position:relative;flex:none}  
+.menu-button{  
+  width:42px;height:42px;border-radius:11px;border:1px solid #FFFFFF55;  
+  background:#FFFFFF10;color:#FFFFFF;font-size:26px;line-height:1;cursor:pointer  
+}  
+.menu-button:focus-visible,.menu-panel button:focus-visible,.action:focus-visible{  
+  outline:3px solid var(--yellow);outline-offset:2px  
+}  
+.menu-panel{  
+  display:none;position:absolute;right:0;top:51px;width:225px;background:var(--navy);  
+  border:1px solid #F5C40088;border-radius:13px;box-shadow:0 15px 35px #07152B35;  
+  overflow:hidden;z-index:30;padding:7px  
+}  
+.menu-panel.show{display:block}  
+.menu-panel button{  
+  display:flex;align-items:center;gap:11px;width:100%;padding:12px 11px;  
+  text-align:left;border:0;border-radius:8px;background:transparent;color:#fff;  
+  font-size:13px;cursor:pointer  
+}  
+.menu-panel button .menu-icon{width:20px;text-align:center;color:var(--yellow);font-size:16px}  
+.menu-panel button:hover{background:#F5C400;color:var(--navy)}  
+.menu-panel button:hover .menu-icon{color:var(--navy)}  
+.menu-separator{height:1px;background:#FFFFFF25;margin:6px 5px}  
+.container{max-width:1080px;margin:26px auto 0;padding:0 18px}  
+.eyebrow{font-size:10px;letter-spacing:1.5px;color:#8A95A7;font-weight:700;margin-bottom:9px}  
+.page-title{font-size:27px;color:var(--navy);margin:0;font-weight:800;letter-spacing:-.5px}  
+.page-description{font-size:13px;color:var(--muted);margin:7px 0 22px;line-height:1.6}  
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;margin-bottom:17px;box-shadow:0 5px 20px #10264B08}  
+.panel-title{color:var(--navy);font-size:17px;font-weight:800;margin:0}  
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 2px 12px}  
+.section-link{border:0;background:transparent;color:#9A7600;font-size:11px;font-weight:800;letter-spacing:.4px;cursor:pointer}  
+.hidden{display:none!important}  
+.welcome{text-align:center;padding:36px 20px}  
+.welcome-mark{width:54px;height:54px;margin:0 auto 14px;border-radius:16px;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-size:28px;font-weight:900}  
+.welcome p{color:var(--muted);font-size:13px;line-height:1.7}  
+.primary{  
+  background:var(--yellow);color:var(--navy);border:0;border-radius:9px;  
+  padding:13px 20px;font-size:12px;font-weight:800;letter-spacing:.5px;cursor:pointer  
+}  
+.primary:hover{background:#FFD52E}  
+.account-card{  
+  position:relative;isolation:isolate;overflow:hidden;min-height:220px;  
+  padding:23px;border-radius:19px;color:#fff;  
+  background:  
+    radial-gradient(ellipse at 82% 5%,#F5C40045 0%,transparent 32%),  
+    radial-gradient(ellipse at 12% 100%,#4F83B755 0%,transparent 42%),  
+    linear-gradient(122deg,#0B1D39 0%,#17365F 48%,#10264B 100%);  
+  border:1px solid #C7A53E;box-shadow:0 13px 30px #10264B25,inset 0 1px 0 #FFFFFF35  
+}  
+.account-card:before{  
+  content:"";position:absolute;z-index:-1;inset:-60% -20%;  
+  background:linear-gradient(112deg,transparent 38%,#FFFFFF08 44%,#FFFFFF24 48%,#F5C40020 51%,transparent 57%);  
+  transform:translateX(-8%) rotate(-7deg);pointer-events:none  
+}  
+.account-card:after{  
+  content:"";position:absolute;z-index:-1;width:230px;height:230px;border-radius:50%;  
+  right:-105px;top:-135px;border:1px solid #F5C40055;  
+  box-shadow:0 0 0 13px #FFFFFF08,0 0 0 27px #F5C4000C;pointer-events:none  
+}  
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}  
+.card-brand{font-size:21px;font-weight:900;letter-spacing:-.5px;color:#fff}  
+.card-brand span{color:var(--yellow)}  
+.account-type{  
+  color:var(--yellow);font-size:9px;font-weight:800;letter-spacing:1px;  
+  border:1px solid #F5C40088;border-radius:20px;padding:7px 9px;white-space:nowrap  
+}  
+.card-divider{height:1px;background:linear-gradient(90deg,#F5C400AA,#FFFFFF28,transparent);margin:17px 0}  
+.card-label{font-size:9px;letter-spacing:1.4px;color:#D4DDEC;font-weight:700}  
+.balance{font-size:32px;line-height:1.2;font-weight:800;letter-spacing:-.7px;margin:8px 0 22px;color:#fff}  
+.card-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}  
+.card-holder{font-size:13px;font-weight:700;color:#fff;margin-top:6px;overflow-wrap:anywhere}  
+.card-number{font-size:11px;color:#D8E1EF;margin-top:8px;letter-spacing:.5px}  
+.mb-emblem{  
+  width:65px;height:65px;border:1px solid var(--yellow);border-radius:50%;  
+  display:grid;place-items:center;position:relative;flex:none;  
+  box-shadow:0 0 17px #F5C40022,inset 0 0 13px #F5C40012  
+}  
+.mb-emblem:before{content:"";position:absolute;inset:6px;border:1px solid #D8B94C;border-radius:50%}  
+.mb-emblem span{font-size:19px;font-weight:900;color:var(--yellow);letter-spacing:-1px}  
+.card-status{display:inline-flex;align-items:center;gap:6px;font-size:9px;color:#EAF2F9;margin-top:14px}  
+.status-dot{width:6px;height:6px;border-radius:50%;background:#53D58A}  
+.quick-grid{  
+  display:grid;  
+  grid-template-columns:repeat(3,minmax(0,1fr));  
+  gap:12px;  
+}  
+.quick-action{  
+  min-height:91px;background:#fff;border:1px solid #E7EBF1;border-radius:13px;  
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;  
+  color:var(--navy);font-size:11px;font-weight:700;text-align:center;padding:10px 5px;  
+  cursor:pointer;box-shadow:0 3px 12px #10264B07  
+}  
+.quick-action:hover{border-color:#E5C13B;background:#FFFCF0}  
+.quick-icon{  
+  width:35px;height:35px;border-radius:11px;background:#FFF4C7;  
+  display:grid;place-items:center;color:var(--navy);font-size:17px  
+}  
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}  
+.service-card{  
+  min-height:105px;background:#fff;border:1px solid #E5EAF1;border-radius:14px;  
+  padding:15px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;  
+  box-shadow:0 3px 13px #10264B07  
+}  
+.service-card:hover{border-color:#E5C13B;transform:translateY(-1px)}  
+.service-icon{  
+  width:42px;height:42px;border-radius:12px;background:#FFF3BE;color:#10264B;  
+  display:grid;place-items:center;font-size:19px;flex:none  
+}  
+.service-name{font-size:12px;font-weight:800;color:var(--navy)}  
+.service-desc{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.4}  
+.activity-panel{padding:5px 17px}  
+.transaction-row{display:flex;align-items:center;gap:11px;padding:14px 0;border-bottom:1px solid #EDF0F4}  
+.transaction-row:last-child{border-bottom:0}  
+.transaction-icon{width:37px;height:37px;border-radius:11px;background:#FFF3BE;color:var(--navy);display:grid;place-items:center;font-size:16px;flex:none}  
+.transaction-info{flex:1;min-width:0}  
+.transaction-name{font-size:12px;font-weight:800;color:var(--navy);overflow-wrap:anywhere}  
+.transaction-date{font-size:10px;color:var(--muted);margin-top:5px}  
+.transaction-right{text-align:right;flex:none}  
+.transaction-amount{font-size:12px;font-weight:800;color:var(--navy);white-space:nowrap}  
+.transaction-status{font-size:9px;color:var(--green);margin-top:5px}  
+.empty-activity{text-align:center;padding:24px 10px;color:var(--muted);font-size:12px}  
+.account-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}  
+.info-item{background:#F5F7FA;border-radius:10px;padding:12px;min-width:0}  
+.info-label{font-size:9px;color:var(--muted);letter-spacing:.6px;margin-bottom:6px}  
+.info-value{font-size:12px;color:var(--navy);font-weight:700;overflow-wrap:anywhere}  
+.status-pill{display:inline-flex;background:#E7F7EE;color:#176B3A;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:800}  
+.profile-head{display:flex;align-items:center;gap:14px;margin-bottom:17px}  
+.avatar{width:58px;height:58px;border-radius:50%;background:#FFF2B9;border:2px solid var(--yellow);display:grid;place-items:center;overflow:hidden;color:var(--navy);font-size:22px;font-weight:800;flex:none}  
+.avatar img{width:100%;height:100%;object-fit:cover}  
+.upload-label{display:inline-block;color:#8A6900;font-size:11px;font-weight:700;margin-top:7px;cursor:pointer}  
+.upload-label input{display:none}  
+.footer{  
+  margin-top:30px;background:var(--navy);color:#fff;padding:25px 18px 20px;  
+  border-top:4px solid var(--yellow)  
+}  
+.footer-inner{max-width:1080px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}  
+.footer-block h3{margin:0 0 9px;color:var(--yellow);font-size:11px;letter-spacing:.8px}  
+.footer-block p{margin:0 0 7px;color:#E1E8F2;font-size:11px;line-height:1.65}  
+.discord-link{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--navy);padding:10px 13px;border-radius:8px;text-decoration:none;font-size:11px;font-weight:800;margin-top:6px}  
+.copyright{max-width:1080px;margin:19px auto 0;padding-top:14px;border-top:1px solid #FFFFFF25;text-align:center;color:#E1E8F2;font-size:10px;line-height:1.8}  
+.notice{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#10264B;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 8px 25px #0003;font-size:12px;z-index:50;max-width:90%;text-align:center}  
+.modal-backdrop{position:fixed;inset:0;background:#07152B88;display:none;align-items:center;justify-content:center;padding:18px;z-index:60}  
+.modal-backdrop.show{display:flex}  
+.modal{width:min(100%,470px);max-height:85vh;overflow:auto;background:#fff;border-radius:17px;padding:19px;box-shadow:0 20px 60px #0004}  
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}  
+.modal-head h2{font-size:17px;color:var(--navy);margin:0}  
+.close-modal{border:0;background:#EEF1F5;color:var(--navy);width:32px;height:32px;border-radius:8px;font-size:18px;cursor:pointer}  
+@media(min-width:760px){  
+  .dashboard-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:18px;align-items:start}  
+  .dashboard-left,.dashboard-right{min-width:0}  
+  .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}  
+}  @media(max-width:560px){
+.site-header{padding:15px 17px}
+.brand{font-size:23px}
+.container{margin-top:22px;padding:0 14px}
+.page-title{font-size:24px}
+.account-card{padding:19px;min-height:210px}
+.balance{font-size:29px}
+.footer-inner{grid-template-columns:1fr}
+.account-details{grid-template-columns:1fr 1fr}
+
+/* QUICK ACTION MOBILE FIX */
+.quick-grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+
+.quick-action{
+min-height:85px;
+padding:12px 8px;
+font-size:12px;
+}
+
+.quick-icon{
+width:38px;
+height:38px;
+}
+}
+</style>
+
+</head>  
+<body>  <header class="site-header">  
+  <div class="brand-wrap">  
+    <div class="brand-mark">  
+      <img  
+        src="https://cdn.discordapp.com/attachments/1530850633274491012/1577587752612929546/1796043828907.png?ex=6b111a96&is=6b0fc916&hm=5a56975c8d4ecd0394f0115ce389df13dd1c3fdbdad3a9467e8c69ad9e3208e4"  
+        alt="MyBank Logo"  
+        style="width:30px;height:30px;object-fit:contain;border-radius:7px"  
+      >  
+    </div>  <div>  
+  <div class="brand">MyBank</div>  
+  <div class="subtitle">MLYSA FINANCIAL PLATFORM</div>  
+</div>
+
+  </div>    <div class="menu-wrap">  
+    <button class="menu-button" id="menuButton"  
+      onclick="toggleMenu()" aria-expanded="false"  
+      aria-label="Open menu">⋮</button>  <nav class="menu-panel" id="menuPanel" aria-label="Main menu">  
+  <button onclick="menuNotice('News')"><span class="menu-icon">▤</span>News / Berita</button>  
+  <button onclick="menuNotice('Announcement')"><span class="menu-icon">◈</span>Announcement / Pengumuman</button>  
+  <button onclick="menuNotice('Vaults')"><span class="menu-icon">▣</span>Vaults / Simpanan</button>  
+  <button onclick="menuNotice('Company')"><span class="menu-icon">▥</span>Company / Syarikat</button>  
+  <button onclick="menuNotice('Loan')"><span class="menu-icon">◇</span>Loan / Pinjaman</button>  
+  <button onclick="menuNotice('Support')"><span class="menu-icon">?</span>Support / Bantuan</button>  
+  <div class="menu-separator"></div>  
+  <button onclick="logout()"><span class="menu-icon">↪</span>Logout / Log Keluar</button>  
+</nav>
+
+  </div>  
+</header>  <main class="container">  
+  <div class="eyebrow">MLYSA / MYBANK / MAIN</div>  
+  <h1 class="page-title">Financial Overview</h1>  
+  <p class="page-description">Your account overview and financial information.<br>Ringkasan akaun dan maklumat kewangan anda.</p>    <section class="panel welcome" id="welcomePanel">  
+    <div class="welcome-mark">M</div>  
+    <h2 class="panel-title">Welcome to MyBank</h2>  
+    <p>Please log in to view your account information.<br>Sila log masuk untuk melihat maklumat akaun anda.</p>  
+    <button class="primary" onclick="goLogin()">LOGIN TO MYBANK / LOG MASUK</button>  
+  </section>    <section id="accountDashboard" class="hidden">  
+    <div class="dashboard-layout">  
+      <div class="dashboard-left">  
+        <section class="account-card">  
+          <div class="card-top">  
+            <div class="card-brand">My<span>Bank</span></div>  
+            <div class="account-type" id="accountType">STANDARD ACCOUNT</div>  
+          </div>  
+          <div class="card-divider"></div>  
+          <div class="card-label">TOTAL AVAILABLE BALANCE / BAKI TERSEDIA</div>  
+          <div class="balance" id="cardBalance">RM 0.00</div>  
+          <div class="card-bottom">  
+            <div>  
+              <div class="card-label">ACCOUNT HOLDER / PEMEGANG AKAUN</div>  
+              <div class="card-holder" id="cardUsername">Loading...</div>  
+              <div class="card-number">ACCOUNT NO. / NO. AKAUN&nbsp; <span id="cardAccountNumber">-</span></div>  
+            </div>  
+            <div class="mb-emblem" aria-label="MyBank MB emblem"><span>MB</span></div>  
+          </div>  
+          <div class="card-status"><span class="status-dot"></span><span id="cardStatusText">ACCOUNT STATUS / STATUS AKAUN</span></div>  
+        </section>  <div class="section-head"><h2 class="panel-title">Quick Services / Perkhidmatan Pantas</h2></div>  
+    <div class="quick-grid">  
+    <button class="quick-action" onclick="window.location.href='transfer.html'">
+
+<span class="quick-icon">⇄</span>
+<span>Transfer<br> Pindahan</span>
+</button>
+<button class="quick-action" onclick="serviceNotice('Tax')"><span class="quick-icon">▤</span><span>Tax<br>Cukai</span></button>
+<button class="quick-action" onclick="serviceNotice('Bill Payment')"><span class="quick-icon">▧</span><span>Pay Bills<br>Bayar Bil</span></button>
+<button class="quick-action" onclick="serviceNotice('Receipts')"><span class="quick-icon">▤</span><span>Receipts<br>Resit</span></button>
+<button class="quick-action" onclick="serviceNotice('SOS Money')"><span class="quick-icon">✚</span><span>SOS Money<br>Bantuan Wang</span></button>
+<button class="quick-action" onclick="serviceNotice('Check Card')"><span class="quick-icon">▣</span><span>Check Card<br>Semak Kad</span></button>
+</div>
+
+<div class="section-head"><h2 class="panel-title">MyBank Services / Perkhidmatan</h2></div>  
+    <div class="service-grid">  
+      <button class="service-card" onclick="serviceNotice('MyBank Wallet')"><span class="service-icon">▣</span><span><span class="service-name">MyBank Wallet</span><div class="service-desc">Manage your virtual funds / Urus wang maya</div></span></button>  
+      <button class="service-card" onclick="serviceNotice('Money Saving')"><span class="service-icon">◉</span><span><span class="service-name">Money Saving</span><div class="service-desc">Manage your savings / Urus simpanan</div></span></button>  
+      <button class="service-card" onclick="serviceNotice('Money Loan')"><span class="service-icon">◇</span><span><span class="service-name">Money Loan</span><div class="service-desc">Loan information / Maklumat pinjaman</div></span></button>  
+      <button class="service-card" onclick="openProfile()"><span class="service-icon">◎</span><span><span class="service-name">Profile / Profil</span><div class="service-desc">Account details / Butiran akaun</div></span></button>  
+    </div>  
+  </div>  
+
+  <div class="dashboard-right">  
+    <section class="panel">  
+      <div class="section-head" style="margin:0 0 13px">  
+        <h2 class="panel-title">Account Status / Status Akaun</h2>  
+      </div>  
+      <span class="status-pill" id="statusLabel">-</span>  
+      <p id="accountStanding" style="color:#718096;font-size:11px;line-height:1.6;margin:11px 0 0">-</p>  
+    </section>  
+
+    <div class="section-head">  
+      <h2 class="panel-title">Recent Activity / Aktiviti Terkini</h2>  
+      <button class="section-link" id="viewAllButton" onclick="toggleAllTransactions()">VIEW ALL / LIHAT SEMUA</button>  
+    </div>  
+    <section class="panel activity-panel">  
+      <div id="transactionList"><div class="empty-activity">Loading activity / Memuatkan aktiviti...</div></div>  
+    </section>  
+  </div>  
+</div>
+
+  </section>    <section class="panel hidden" id="errorPanel">  
+    <h2 class="panel-title">Account Notice / Notis Akaun</h2>  
+    <p class="page-description" id="errorMessage"></p>  
+    <button class="primary" onclick="goLogin()">LOGIN AGAIN / LOG MASUK SEMULA</button>  
+  </section>  
+</main>  <footer class="footer">  
+  <div class="footer-inner">  
+    <section class="footer-block">  
+      <h3>INFORMATION / MAKLUMAT</h3>  
+      <p>MyBank is a virtual financial platform for the MLYSA community.</p>  
+      <p>MyBank ialah platform kewangan maya untuk komuniti MLYSA.</p>  
+    </section>  
+    <section class="footer-block">  
+      <h3>WARNING / AMARAN</h3>  
+      <p>MyBank is not a licensed bank. All balances represent virtual community currency.</p>  
+      <p>MyBank bukan bank berlesen. Semua baki merupakan mata wang maya komuniti.</p>  
+    </section>  
+    <section class="footer-block">  
+      <h3>MYBANK COMMUNITY / KOMUNITI</h3>  
+      <p>Join our official Discord server for announcements, updates and support.</p>  
+      <p>Sertai server Discord rasmi kami untuk pengumuman, kemas kini dan bantuan.</p>  
+      <a class="discord-link"  
+   href="https://discord.gg/9s3qj6xqk4"  
+   target="_blank"  
+   rel="noopener noreferrer">  
+   ◉ &nbsp; JOIN DISCORD SERVER / SERTAI DISCORD  
+      </a>  
+    </section>  
+    <section class="footer-block">  
+      <h3>MYBANK | MLYSA</h3>  
+      <p>MLYSA Virtual Finance Platform</p>  
+      <p>Platform Kewangan Maya MLYSA</p>  
+    </section>  
+  </div>  
+  <div class="copyright">  
+    © 2026 MyBank. All Rights Reserved.<br>  
+    Hak Cipta Terpelihara.  
+   </div>
+</footer>
+
+<div class="modal-backdrop" id="profileModal" onclick="closeProfileFromBackdrop(event)">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <div class="modal-head">
+      <h2 id="profileTitle">Profile / Profil</h2>
+      <button class="close-modal" onclick="closeProfile()" aria-label="Close">×</button>
+    </div>
+    <div class="profile-head">
+      <div class="avatar" id="profileAvatar">M</div>
+      <div>
+        <div style="font-size:14px;font-weight:800;color:#10264B" id="profileName">MyBank Member</div>
+        <label class="upload-label">Change photo / Tukar gambar
+          <input type="file" id="photoInput" accept="image/*" onchange="previewProfilePhoto(event)">
+        </label>
+      </div>
+    </div>
+    <div class="account-details">
+      <div class="info-item"><div class="info-label">USERNAME / NAMA PENGGUNA</div><div class="info-value" id="infoUsername">-</div></div>
+      <div class="info-item"><div class="info-label">ACCOUNT NUMBER / NO. AKAUN</div><div class="info-value" id="infoAccountNumber">-</div></div>
+      <div class="info-item"><div class="info-label">PLATFORM</div><div class="info-value" id="infoPlatform">-</div></div>
+      <div class="info-item"><div class="info-label">ACCOUNT STATUS / STATUS</div><div class="info-value" id="infoStatus">-</div></div>
+      <div class="info-item"><div class="info-label">ACCOUNT TYPE / JENIS AKAUN</div><div class="info-value" id="infoAccountType">STANDARD</div></div>
+    </div>
+    <p style="font-size:10px;color:#718096;line-height:1.5;margin:14px 0 0">Profile photo is saved on this device only for now. / Gambar profil disimpan pada peranti ini sahaja buat masa ini.</p>
+  </section>
+</div>
+<div class="notice hidden" id="notice"></div>
+
+<script>
+const API = "https://mybank-backend.nazmi00742.workers.dev";
+let currentTransactions = [];
+let showAllTransactions = false;
+let currentAccount = null;
+let noticeTimer = null;
+
+function toggleMenu(){
+  const panel=document.getElementById("menuPanel");
+  const button=document.getElementById("menuButton");
+  panel.classList.toggle("show");
+  button.setAttribute("aria-expanded",panel.classList.contains("show"));
+}
+function closeMenu(){
+  document.getElementById("menuPanel").classList.remove("show");
+  document.getElementById("menuButton").setAttribute("aria-expanded","false");
+}
+document.addEventListener("click",function(event){
+  const wrapper=document.querySelector(".menu-wrap");
+  if(wrapper&&!wrapper.contains(event.target))closeMenu();
+});
+function goLogin(){window.location.href="login.html";}
+function menuNotice(name){closeMenu();showNotice(name+" / "+name+" — feature is not connected yet. / Fungsi ini belum disambungkan.");}
+function serviceNotice(name){showNotice(name+" — coming soon. / Akan datang.");}
+function discordNotice(){showNotice("Official Discord invite will be added here. / Pautan Discord rasmi akan ditambah di sini.");return false;}
+function showNotice(message){
+  const el=document.getElementById("notice");
+  el.textContent=message;el.classList.remove("hidden");
+  clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.classList.add("hidden"),3200);
+}
+
+  function findSessionToken(){
+    return localStorage.getItem("mybank_token") ||
+           localStorage.getItem("mybank_session") ||
+           "";
+}
+  
+function money(value){
+  return "RM "+Number(value||0).toLocaleString("en-MY",
+    {minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function showError(message){
+  document.getElementById("welcomePanel").classList.add("hidden");
+  document.getElementById("accountDashboard").classList.add("hidden");
+  document.getElementById("errorPanel").classList.remove("hidden");
+  document.getElementById("errorMessage").textContent=message;
+}
+function formatDate(value){
+  if(!value)return "";
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return String(value);
+  return date.toLocaleString("en-MY",{day:"numeric",month:"short",year:"numeric"});
+}
+function transactionIcon(item){
+  const type=String(item.transaction_type||item.type||item.description||"").toLowerCase();
+  if(type.includes("transfer"))return "⇄";
+  if(type.includes("bill"))return "▧";
+  if(type.includes("deposit")||type.includes("credit"))return "↓";
+  if(type.includes("tax"))return "▤";
+  return "↔";
+}
+function transactionAmount(item){
+  const amount=Number(item.amount||0);
+  const label=money(Math.abs(amount));
+  if(amount>0)return "+ "+label;
+  if(amount<0)return "− "+label;
+  const type=String(item.transaction_type||item.type||"").toLowerCase();
+  if(type.includes("credit")||type.includes("deposit"))return "+ "+label;
+  if(type.includes("debit")||type.includes("transfer")||type.includes("payment"))return "− "+label;
+  return label;
+}
+function showTransactions(items){
+  currentTransactions=Array.isArray(items)?items:[];
+  const list=document.getElementById("transactionList");
+  list.replaceChildren();
+  if(currentTransactions.length===0){
+    const empty=document.createElement("div");
+    empty.className="empty-activity";
+    empty.textContent="No recent activity yet. / Tiada aktiviti terkini.";
+    list.appendChild(empty);return;
+  }
+  const visible=showAllTransactions?currentTransactions:currentTransactions.slice(0,3);
+  visible.forEach(item=>{
+    const row=document.createElement("div");row.className="transaction-row";
+    const icon=document.createElement("div");icon.className="transaction-icon";icon.textContent=transactionIcon(item);
+    const info=document.createElement("div");info.className="transaction-info";
+    const name=document.createElement("div");name.className="transaction-name";
+    name.textContent=item.description||item.transaction_type||item.type||"Transaction";
+    const date=document.createElement("div");date.className="transaction-date";
+    date.textContent=formatDate(item.created_at||item.date);
+    info.append(name,date);
+    const right=document.createElement("div");right.className="transaction-right";
+    const amount=document.createElement("div");amount.className="transaction-amount";amount.textContent=transactionAmount(item);
+    const status=document.createElement("div");status.className="transaction-status";status.textContent=item.status||"Recorded";
+    right.append(amount,status);row.append(icon,info,right);list.appendChild(row);
+  });
+  const button=document.getElementById("viewAllButton");
+  button.textContent=showAllTransactions?"SHOW LESS / PAPAR KURANG":"VIEW ALL / LIHAT SEMUA";
+  button.classList.toggle("hidden",currentTransactions.length<=3);
+}
+function toggleAllTransactions(){showAllTransactions=!showAllTransactions;showTransactions(currentTransactions);}
+function openProfile(){
+  if(!currentAccount)return;
+  document.getElementById("profileModal").classList.add("show");
+}
+function closeProfile(){document.getElementById("profileModal").classList.remove("show");}
+function closeProfileFromBackdrop(event){if(event.target.id==="profileModal")closeProfile();}
+function previewProfilePhoto(event){
+  const file=event.target.files&&event.target.files[0];if(!file)return;
+  if(!file.type.startsWith("image/")){showNotice("Please choose an image file. / Sila pilih fail gambar.");return;}
+  if(file.size>2*1024*1024){showNotice("Image must be 2MB or smaller. / Gambar mestilah 2MB atau kurang.");return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{localStorage.setItem("mybank_profile_photo",reader.result);}catch(e){}
+    renderProfilePhoto(reader.result);
+  };
+  reader.readAsDataURL(file);
+}
+function renderProfilePhoto(src){
+  const avatar=document.getElementById("profileAvatar");avatar.replaceChildren();
+  if(src){const img=document.createElement("img");img.src=src;img.alt="Profile photo";avatar.appendChild(img);}
+  else avatar.textContent=(currentAccount&&currentAccount.username?currentAccount.username.charAt(0):"M").toUpperCase();
+}
+async function loadDashboard(){
+  const token=findSessionToken();
+  if(!token){document.getElementById("welcomePanel").classList.remove("hidden");return;}
+  try{
+    const response=await fetch(API+"/auth/me",{headers:{Authorization:"Bearer "+token}});
+    const result=await response.json();
+    if(!response.ok||!result.success||!result.account){
+      showError("Your session may have expired. Please log in again. / Sesi anda mungkin telah tamat. Sila log masuk semula.");return;
+    }
+    const account=result.account;currentAccount=account;
+    document.getElementById("welcomePanel").classList.add("hidden");
+    document.getElementById("errorPanel").classList.add("hidden");
+    document.getElementById("accountDashboard").classList.remove("hidden");
+    document.getElementById("cardUsername").textContent=account.username||"MyBank Member";
+    document.getElementById("cardBalance").textContent=money(account.balance);
+    document.getElementById("cardAccountNumber").textContent=account.account_number||"-";
+    const status=String(account.status||"UNKNOWN").toUpperCase();
+    document.getElementById("statusLabel").textContent=status;
+    document.getElementById("cardStatusText").textContent=status+" / "+(status==="ACTIVE"?"ACTIVE":"ACCOUNT STATUS");
+    document.getElementById("accountStanding").textContent=status==="ACTIVE"
+      ?"Your account is active. / Akaun anda aktif."
+      :"Please contact MyBank support if you need assistance. / Hubungi sokongan MyBank jika memerlukan bantuan.";
+    const accountType=String(account.account_type||account.accountType||"STANDARD").toUpperCase();
+    document.getElementById("accountType").textContent=accountType+" ACCOUNT";
+    document.getElementById("infoUsername").textContent=account.username||"-";
+    document.getElementById("infoAccountNumber").textContent=account.account_number||"-";
+    document.getElementById("infoPlatform").textContent=account.platform||"-";
+    document.getElementById("infoStatus").textContent=status;
+    document.getElementById("infoAccountType").textContent=accountType;
+    document.getElementById("profileName").textContent=account.username||"MyBank Member";
+    let savedPhoto=null;try{savedPhoto=localStorage.getItem("mybank_profile_photo");}catch(e){}
+    renderProfilePhoto(savedPhoto);
+    await loadTransactions(token);
+  }catch(error){
+    showError("Unable to connect to MyBank. Please try again. / Tidak dapat menyambung ke MyBank. Sila cuba lagi.");
+  }
+}
+async function loadTransactions(token){
+  try{
+    const response=await fetch(API+"/auth/transactions",{headers:{Authorization:"Bearer "+token}});
+    if(!response.ok){showTransactions([]);return;}
+    const result=await response.json();
+    showTransactions(result.transactions||[]);
+  }catch(error){showTransactions([]);}
+}
+async function logout(){
+  closeMenu();
+  const token=findSessionToken();
+  if(token){
+    try{await fetch(API+"/auth/logout",{method:"POST",headers:{Authorization:"Bearer "+token}});}catch(e){}
+  }
+  
+  localStorage.removeItem("mybank_token");
+  localStorage.removeItem("mybank_session");
+  localStorage.removeItem("mybank_account");
+
+  window.location.href = "login.html";
+}
+  
+loadDashboard();
+</script>
+</body>
+</html>
