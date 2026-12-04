@@ -517,7 +517,10 @@ async function loadDashboard(){
     document.getElementById("accountStanding").textContent=status==="ACTIVE"
       ?"Your account is active. / Akaun anda aktif."
       :"Please contact MyBank support if you need assistance. / Hubungi sokongan MyBank jika memerlukan bantuan.";
-    const accountType=String(account.account_type||account.accountType||"STANDARD").toUpperCase();
+    const isOwnerAccount = String(account.account_number || "") === "5750750442";
+const accountType = isOwnerAccount
+  ? "OWNER"
+  : String(account.account_type || account.accountType || "STANDARD").toUpperCase();
     document.getElementById("accountType").textContent=accountType+" ACCOUNT";
     document.getElementById("infoUsername").textContent=account.username||"-";
     document.getElementById("infoAccountNumber").textContent=account.account_number||"-";
